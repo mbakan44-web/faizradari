@@ -6,7 +6,8 @@
     "Rekabet Kurumu 55 Uzman Yardımcısı Alacak",
     "Selçuk Üniversitesi 2 Sözleşmeli Bilişim Personeli Alacak!",
     "Selçuk Üniversitesi 2 Sözleşmeli Bilişim Personeli Alacak!",
-    "Selçuk Üniversitesi 2 Sözleşmeli Bilişim Personeli Alacak!"
+    "Selçuk Üniversitesi 2 Sözleşmeli Bilişim Personeli Alacak!",
+    "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı Sözleşmeli Destek Personeli Alım İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -64,8 +65,17 @@
       "spotlight_9"
     ],
     "2026-11-30": [
-      "spotlight_4"
+      "spotlight_4",
+      "spotlight"
     ]
   },
-  "updated_at": "2026-11-30 06:29"
+  "updated_at": "2026-11-30 08:30",
+  "daily_posts": {
+    "2026-11-30": {
+      "spotlights": [
+        "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı Sözleşmeli Destek Personeli Alım İlanı"
+      ],
+      "last_update": "2026-11-30 11:30:46"
+    }
+  }
 }
