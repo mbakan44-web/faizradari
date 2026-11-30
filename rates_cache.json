@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 12:29",
+  "updated_at": "2026-11-30 14:29",
   "ihtiyac_kredisi": {
     "Odeabank": 3.15,
     "Ziraat Bankası": 3.69,
@@ -90,7 +90,7 @@
     "Garanti BBVA": 2.99,
     "Akbank": 2.85,
     "ING": 3.19,
-    "CEPTETEB": 3.2,
+    "CEPTETEB": 3.25,
     "Albaraka Türk": 2.87,
     "Türkiye Finans": 2.88,
     "Vakıf Katılım": 2.99
@@ -109,8 +109,8 @@
     "Albaraka Türk": 3.27,
     "Vakıf Katılım": 3.19
   },
-  "last_dispatched_slot": "2026-11-30_15_tasit",
-  "last_dispatched_at": "2026-11-30 15:29:29",
+  "last_dispatched_slot": "2026-11-30_17_makas",
+  "last_dispatched_at": "2026-11-30 17:29:39",
   "last_makas_date": "2026-11-29",
   "last_published_fingerprints": {
     "ihtiyac": {
@@ -268,6 +268,52 @@
       "date": "2026-11-30",
       "time": "13:29:27",
       "fingerprint": "analiz_0"
+    },
+    "makas": {
+      "date": "2026-11-30",
+      "time": "17:29:39",
+      "fingerprint": [
+        [
+          "GOLD_ON Dijital",
+          24.3
+        ],
+        [
+          "GOLD_Dünya Katılım",
+          38.37
+        ],
+        [
+          "GOLD_Hayat Finans",
+          41.7
+        ],
+        [
+          "GOLD_Misyon Bank",
+          42.19
+        ],
+        [
+          "GOLD_HadiBank",
+          46.41
+        ],
+        [
+          "USD_Alternatif Bank",
+          0.09
+        ],
+        [
+          "USD_Dünya Katılım",
+          0.09
+        ],
+        [
+          "USD_DestekBank",
+          0.13
+        ],
+        [
+          "USD_Misyon Bank",
+          0.14
+        ],
+        [
+          "USD_Hayat Finans",
+          0.15
+        ]
+      ]
     }
   },
   "last_alerted_rates": {
@@ -349,7 +395,8 @@
       "ihtiyac",
       "analiz",
       "konut",
-      "tasit"
+      "tasit",
+      "makas"
     ]
   },
   "daily_instagram_posts": {
