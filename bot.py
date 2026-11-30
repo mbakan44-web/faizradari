@@ -20,6 +20,10 @@ from scraper import (
     check_all_loan_rates_for_changes,
     has_rates_changed_since_last_publish,
     mark_rates_published,
+    check_topic_dispatch_eligibility,
+    record_topic_dispatched,
+    compute_rate_fingerprint,
+    compute_spread_fingerprint,
     fetch_breaking_economy_news,
     mark_news_dispatched,
     fetch_30d_investment_race,
@@ -1431,10 +1435,18 @@ def send_deposit_report(
     return result
 
 
-def send_spread_report(target_chat_id: str = CHANNEL_ID) -> dict:
+def send_spread_report(target_chat_id: str = CHANNEL_ID, force_publish: bool = False) -> dict:
     print(f"[{datetime.now().strftime('%H:%M:%S')}] Banka Dolar & Altın makas verileri çekiliyor...")
     tickers = fetch_market_tickers()
     usd_spreads, gold_spreads = get_bank_spread_offers()
+
+    changed_banks: List[str] = []
+    if target_chat_id == CHANNEL_ID and not force_publish:
+        current_fp = compute_spread_fingerprint(usd_spreads, gold_spreads)
+        eligible, reason, changed_banks = check_topic_dispatch_eligibility("makas", current_fp)
+        if not eligible:
+            print("[MÜKERRER ENGELLEME] MAKAS tablosu bugün zaten paylaşıldı ve makaslarda değişiklik yok. İptal edildi!")
+            return {"ok": True, "skipped": True, "reason": "already_published_today_no_change"}
 
     img_path = render_spread_table_image(
         usd_spreads=usd_spreads,
@@ -1443,9 +1455,13 @@ def send_spread_report(target_chat_id: str = CHANNEL_ID) -> dict:
         output_path=str(Path(__file__).parent / "latest_spread_table.png"),
     )
     caption = build_spread_caption(usd_spreads, gold_spreads, tickers)
+    if changed_banks:
+        caption = f"🔄 <b>GÜNCEL MAKAS FARKLARI ({', '.join(changed_banks[:3])})</b>\n" + caption
+
     markup = _default_reply_markup() if target_chat_id == CHANNEL_ID else _interactive_menu_markup()
     result = _post_photo_to_telegram(img_path, caption, target_chat_id=target_chat_id, reply_markup=markup)
     if target_chat_id == CHANNEL_ID:
+        record_topic_dispatched("makas", compute_spread_fingerprint(usd_spreads, gold_spreads))
         attach_img = img_path if should_attach_image_to_x("makas") else None
         post_to_x(attach_img, build_spread_x_text(usd_spreads, gold_spreads))
         post_to_whatsapp(img_path, caption)
@@ -1490,12 +1506,18 @@ def send_spread_report(target_chat_id: str = CHANNEL_ID) -> dict:
     return result
 
 
-def send_viral_insight_report(target_chat_id: str = CHANNEL_ID) -> dict:
+def send_viral_insight_report(target_chat_id: str = CHANNEL_ID, force_publish: bool = False) -> dict:
     """
     Günün Cep Hesabı / Yüksek Etkileşimli Finans Analizi:
     Oranlar sabit kalsa bile her gün FARKLI, gerçek canlı verilerle hesaplanmış,
     merak uyandıran, kaydedilen ve yorum getiren 1080x1080 kart + 9:16 Animasyonlu Reels üretir.
     """
+    if target_chat_id == CHANNEL_ID and not force_publish:
+        eligible, reason, _ = check_topic_dispatch_eligibility("analiz", None)
+        if not eligible:
+            print("[GÜNLÜK ENGELLEME] Günün Analizi bugün zaten paylaşıldı. Mükerrer paylaşım iptal!")
+            return {"ok": True, "skipped": True, "reason": "already_published_today"}
+
     now_tr = datetime.now(timezone(timedelta(hours=3)))
     day_idx = now_tr.weekday()  # 0: Pzt ... 6: Paz — her gün bambaşka senaryo!
 
@@ -1779,6 +1801,7 @@ def send_viral_insight_report(target_chat_id: str = CHANNEL_ID) -> dict:
         print(f"[BAŞARILI] Günün Cep Hesabı Analizi ({tag} - {mode_lbl}) {target_chat_id} hedefine paylaşıldı!")
 
     if target_chat_id == CHANNEL_ID:
+        record_topic_dispatched("analiz", f"analiz_{day_idx}")
         x_media = video_path if Path(video_path).exists() else img_path
         post_to_x(x_media, x_text)
         if use_video_for_tg_wa:
@@ -1856,7 +1879,13 @@ def build_briefing_x_text(items: List[str] = None) -> str:
     )
 
 
-def send_briefing_report(target_chat_id: str = CHANNEL_ID) -> dict:
+def send_briefing_report(target_chat_id: str = CHANNEL_ID, force_publish: bool = False) -> dict:
+    if target_chat_id == CHANNEL_ID and not force_publish:
+        eligible, reason, _ = check_topic_dispatch_eligibility("bulten", None)
+        if not eligible:
+            print("[GÜNLÜK ENGELLEME] Günün Finans Raporu (Bülten) bugün zaten paylaşıldı. Mükerrer paylaşım iptal!")
+            return {"ok": True, "skipped": True, "reason": "already_published_today"}
+
     print(f"[{datetime.now().strftime('%H:%M:%S')}] Günün Finans Raporu (10 Madde) verileri toplanıyor...")
     items = build_briefing_items()
     img_path = render_briefing_table_image(
@@ -1873,14 +1902,21 @@ def send_briefing_report(target_chat_id: str = CHANNEL_ID) -> dict:
         print(f"[HATA] Telegram gönderimi başarısız: {result}")
 
     if target_chat_id == CHANNEL_ID:
+        record_topic_dispatched("bulten", "bulten_standard")
         # Sabah raporu Telegram + WhatsApp + X'e gider (Instagram kotası sadece animasyonlu Reels'lere ayrılır!)
         post_to_x(img_path, build_briefing_x_text(items))
         post_to_whatsapp(img_path, caption)
     return result
 
 
-def send_weekly_recap_report(target_chat_id: str = CHANNEL_ID) -> dict:
+def send_weekly_recap_report(target_chat_id: str = CHANNEL_ID, force_publish: bool = False) -> dict:
     """Pazar akşamı özel 'Haftanın Finans Karnesi' raporunu üretir ve paylaşır."""
+    if target_chat_id == CHANNEL_ID and not force_publish:
+        eligible, reason, _ = check_topic_dispatch_eligibility("haftalik", None)
+        if not eligible:
+            print("[GÜNLÜK ENGELLEME] Haftalık Piyasa Karnesi bugün zaten paylaşıldı. Mükerrer paylaşım iptal!")
+            return {"ok": True, "skipped": True, "reason": "already_published_today"}
+
     print(f"[{datetime.now().strftime('%H:%M:%S')}] Pazar Özel: Haftalık Piyasa Karnesi verileri derleniyor...")
     tickers = fetch_market_tickers()
     dep_offers, zero_offers = get_deposit_offers(500_000, 32)
@@ -1925,6 +1961,7 @@ def send_weekly_recap_report(target_chat_id: str = CHANNEL_ID) -> dict:
     result = _post_photo_to_telegram(img_path, caption, target_chat_id=target_chat_id, reply_markup=markup)
 
     if target_chat_id == CHANNEL_ID:
+        record_topic_dispatched("haftalik", "haftalik_pazar")
         x_text = (
             f"🏆 Haftanın Finans & Faiz Karnesi ({now_str})\n\n"
             f"Piyasalarda bu haftanın kazananları, en yüksek mevduat ve en uygun krediler tek tabloda hazır 👇\n\n"
@@ -2858,10 +2895,11 @@ def send_investment_race_report(
 
 def check_and_set_dispatch_lock(slot_topic: str) -> bool:
     """
-    KESİN GÜNLÜK MÜKERRER ENGELLEYİCİ:
-    - Eğer bu konu (ihtiyac, konut, tasit, mevduat, makas, bulten, analiz, haftalik)
-      BUGÜN içinde herhangi bir saatte daha önce paylaşıldıysa True (KİLİTLİ) döner!
-    - Aynı gün içinde aynı konunun ikinci kez paylaşılmasını %100 engeller (GAS + GitHub Cron çakışmaları dahil).
+    GÜNLÜK MÜKERRER ENGELLEYİCİ:
+    - bulten, analiz, haftalik, anket, thread gibi tek seferlik konularda günde en fazla 1 kez izin verir.
+    - ihtiyac, konut, tasit, mevduat, makas gibi oran tablolarında ise send_* fonksiyonları
+      canlı parmak izi (fingerprint) kontrolü yapar; oranlar değiştiyse güncellemeyi paylaşır,
+      oranlar değişmediyse mükerrer paylaşımı %100 engeller.
     """
     try:
         from scraper import _load_full_cache, _save_full_cache
@@ -2869,6 +2907,12 @@ def check_and_set_dispatch_lock(slot_topic: str) -> bool:
         now = datetime.now(timezone(timedelta(hours=3)))
         today_str = now.strftime("%Y-%m-%d")
         cutoff_str = (now - timedelta(days=7)).strftime("%Y-%m-%d")
+
+        # Oran tabloları (ihtiyac, konut, tasit, mevduat, makas) send_* fonksiyonları içinde
+        # check_topic_dispatch_eligibility ile kontrol edilir; oran değiştiyse gün içi tekrar paylaşılabilir.
+        rate_topics = {"ihtiyac", "konut", "tasit", "konut_tasit", "mevduat", "makas"}
+        if slot_topic in rate_topics:
+            return False
 
         daily_map = cache.get("daily_dispatched", {})
         # Eski günleri temizle (son 7 gün tutulur)
@@ -2879,17 +2923,11 @@ def check_and_set_dispatch_lock(slot_topic: str) -> bool:
             print(f"[GÜNLÜK ENGELLEYİCİ] '{slot_topic.upper()}' paylaşımı bugün ({today_str}) zaten yapıldı! Mükerrer gönderim iptal edildi.")
             return True
 
-        if slot_topic == "makas" and cache.get("last_makas_date") == today_str:
-            print(f"[GÜNLÜK MAKAS LİMİTİ] Makas tablosu bugün ({today_str}) zaten paylaşıldı!")
-            return True
-
         today_list.append(slot_topic)
         daily_map[today_str] = today_list
         cache["daily_dispatched"] = daily_map
         cache["last_dispatched_slot"] = f"{today_str}_{now.strftime('%H')}_{slot_topic}"
         cache["last_dispatched_at"] = now.strftime("%Y-%m-%d %H:%M:%S")
-        if slot_topic == "makas":
-            cache["last_makas_date"] = today_str
         _save_full_cache(cache)
         return False
     except Exception as e:

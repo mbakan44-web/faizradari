@@ -6,7 +6,7 @@ import html as html_lib
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from typing import List, Dict, Tuple, Optional
+from typing import List, Dict, Tuple, Optional, Any
 import requests
 from bs4 import BeautifulSoup
 from PIL import Image, ImageDraw
@@ -119,6 +119,98 @@ def _is_dup_headline(title: str, existing_list: List[str]) -> bool:
         if overlap >= 0.58:
             return True
     return False
+
+
+def check_ilan_dispatch_eligibility(post_type: str, current_fingerprint: Any = None) -> Tuple[bool, str]:
+    """
+    Kullanıcı kuralı:
+    'Eğer o gün aynı paylaşım yapılmış ise tekrar aynı paylaşımı yapmasın.
+     Değişiklik olur ise aynı konu paylaşımı yapsın.'
+    """
+    cache = load_ilan_cache()
+    now_tr = datetime.now(timezone(timedelta(hours=3)))
+    today_str = now_tr.strftime("%Y-%m-%d")
+    cutoff_str = (now_tr - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    daily_posts = cache.get("daily_posts", {})
+    daily_posts = {k: v for k, v in daily_posts.items() if k >= cutoff_str}
+    today_data = daily_posts.get(today_str, {})
+
+    if post_type == "daily_table":
+        table_entry = today_data.get("daily_table")
+        if not table_entry:
+            return True, "first_of_day"
+
+        old_fp = table_entry.get("fingerprint", [])
+        if old_fp == current_fingerprint:
+            return False, "already_published_today_no_change"
+
+        # Eğer listede yeni bir ilan varsa (ilanlar güncellendiyse) izin ver!
+        return True, "jobs_updated"
+
+    elif post_type == "spotlight":
+        # Günlük tekil flaş ilan kontrolü: Günde en fazla 2 kaliteli flaş ilan (takipçileri spamlememek için)
+        spotlights_today = today_data.get("spotlights", [])
+        if len(spotlights_today) >= 2:
+            return False, "daily_spotlight_limit_reached"
+
+        if current_fingerprint and current_fingerprint in spotlights_today:
+            return False, "already_published_today"
+
+        return True, "new_spotlight"
+
+    elif post_type == "fallback_guide":
+        # Yedek rehber kontrolü: Günde en fazla 1 kez paylaşılabilir
+        if today_data.get("fallback_guide"):
+            return False, "already_published_today"
+        # Eğer bugün zaten flaş ilan veya tablo paylaşıldıysa yedek rehbere gerek yok
+        if today_data.get("spotlights") or today_data.get("daily_table"):
+            return False, "channel_already_active_today"
+
+        return True, "first_of_day"
+
+    return True, "allowed"
+
+
+def record_ilan_dispatched(post_type: str, current_fingerprint: Any = None) -> None:
+    """Paylaşılan ilan gönderimini bugünün günlüğüne kaydeder."""
+    cache = load_ilan_cache()
+    now_tr = datetime.now(timezone(timedelta(hours=3)))
+    today_str = now_tr.strftime("%Y-%m-%d")
+    cutoff_str = (now_tr - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    daily_posts = cache.get("daily_posts", {})
+    daily_posts = {k: v for k, v in daily_posts.items() if k >= cutoff_str}
+    today_data = daily_posts.get(today_str, {})
+
+    if post_type == "daily_table":
+        today_data["daily_table"] = {
+            "time": now_tr.strftime("%H:%M:%S"),
+            "fingerprint": current_fingerprint,
+        }
+    elif post_type == "spotlight":
+        spotlights = today_data.get("spotlights", [])
+        if current_fingerprint and current_fingerprint not in spotlights:
+            spotlights.append(current_fingerprint)
+        today_data["spotlights"] = spotlights
+    elif post_type == "fallback_guide":
+        today_data["fallback_guide"] = {
+            "time": now_tr.strftime("%H:%M:%S"),
+        }
+
+    today_data["last_update"] = now_tr.strftime("%Y-%m-%d %H:%M:%S")
+    daily_posts[today_str] = today_data
+    cache["daily_posts"] = daily_posts
+
+    # Geriye dönük uyumluluk için daily_dispatched listesini de güncelle
+    daily_disp = cache.get("daily_dispatched", {})
+    today_disp = daily_disp.get(today_str, [])
+    if post_type not in today_disp:
+        today_disp.append(post_type)
+    daily_disp[today_str] = today_disp
+    cache["daily_dispatched"] = daily_disp
+
+    save_ilan_cache(cache)
 
 
 def _tr_lower(text: str) -> str:
@@ -729,12 +821,19 @@ def send_welcome_and_pin(target_chat_id: str = ILAN_CHANNEL_ID) -> dict:
     return res
 
 
-def send_daily_jobs_report(target_chat_id: str = ILAN_CHANNEL_ID) -> dict:
+def send_daily_jobs_report(target_chat_id: str = ILAN_CHANNEL_ID, force: bool = False) -> dict:
     """Günün öne çıkan 6 kamu ve İŞKUR iş ilanını tek tabloda @ilanradari kanalında paylaşır (Akşam Özeti)."""
     jobs = fetch_live_job_announcements(limit=6)
     if not jobs:
         print("[UYARI] Güncel iş ilanı bulunamadı.")
         return {"ok": False}
+
+    current_fp = [j["title"] for j in jobs[:6]]
+    if target_chat_id == ILAN_CHANNEL_ID and not force:
+        eligible, reason = check_ilan_dispatch_eligibility("daily_table", current_fp)
+        if not eligible:
+            print(f"[MÜKERRER ENGELLEME] Günün ilan tablosu bugün zaten paylaşıldı ve listede değişiklik yok. İptal edildi! ({reason})")
+            return {"ok": True, "skipped": True, "reason": reason}
 
     img_path = render_daily_jobs_table_image(jobs, str(Path(__file__).parent / "latest_ilan_table.png"))
     now_str = datetime.now().strftime("%d.%m.%Y")
@@ -780,12 +879,19 @@ def send_daily_jobs_report(target_chat_id: str = ILAN_CHANNEL_ID) -> dict:
         ).json()
     print(f"[İLAN TABLOSU] {target_chat_id} -> {res.get('ok')}")
     if target_chat_id == ILAN_CHANNEL_ID:
+        record_ilan_dispatched("daily_table", current_fp)
         post_ilan_to_whatsapp(img_path, caption)
     return res
 
 
 def send_spotlight_job_report(target_chat_id: str = ILAN_CHANNEL_ID, force: bool = False, job_override: Optional[Dict] = None) -> dict:
     """Henüz paylaşılmamış en yüksek puanlı yeni personel alımı ilanını tekil detay kartıyla paylaşır."""
+    if target_chat_id == ILAN_CHANNEL_ID and not force:
+        eligible, reason = check_ilan_dispatch_eligibility("spotlight", None)
+        if not eligible:
+            print(f"[GÜNLÜK SPOTLIGHT LİMİTİ] Flaş ilan gönderim limiti veya tekrarı engellendi ({reason}).")
+            return {"ok": False, "reason": reason}
+
     cache = load_ilan_cache()
     history = cache.get("dispatched_headlines", [])
     
@@ -836,6 +942,7 @@ def send_spotlight_job_report(target_chat_id: str = ILAN_CHANNEL_ID, force: bool
         history.append(chosen["title"])
         cache["dispatched_headlines"] = history[-60:]
         save_ilan_cache(cache)
+        record_ilan_dispatched("spotlight", chosen["title"])
         post_ilan_to_whatsapp(img_path, caption)
 
     print(f"[FLAŞ İLAN KARTI] {target_chat_id} ({chosen['title'][:45]}...) -> {res.get('ok')}")
@@ -981,8 +1088,14 @@ def get_daily_fallback_guide(day_idx: int = None) -> Dict:
     return guides[day_idx % len(guides)]
 
 
-def send_fallback_guide_report(target_chat_id: str = ILAN_CHANNEL_ID) -> dict:
+def send_fallback_guide_report(target_chat_id: str = ILAN_CHANNEL_ID, force: bool = False) -> dict:
     """Yeni iş ilanı olmadığında günün Maaş / Promosyon / Kariyer Rehberi tablosunu üretir ve paylaşır."""
+    if target_chat_id == ILAN_CHANNEL_ID and not force:
+        eligible, reason = check_ilan_dispatch_eligibility("fallback_guide", None)
+        if not eligible:
+            print(f"[GÜNLÜK REHBER LİMİTİ] Günlük rehber bugün zaten paylaşıldı veya kanal bugün aktif ({reason}). İptal edildi!")
+            return {"ok": True, "skipped": True, "reason": reason}
+
     g = get_daily_fallback_guide()
     jobs_like = [
         {
@@ -1084,6 +1197,7 @@ def send_fallback_guide_report(target_chat_id: str = ILAN_CHANNEL_ID) -> dict:
         ).json()
     print(f"[YEDEK REHBER TABLOSU] {target_chat_id} ({g['header_badge']}) -> {res.get('ok')}")
     if target_chat_id == ILAN_CHANNEL_ID:
+        record_ilan_dispatched("fallback_guide", None)
         post_ilan_to_whatsapp(out_path, caption)
     return res
 
@@ -1092,47 +1206,26 @@ def run_ilan_auto_slot() -> None:
     """
     GitHub Actions her çalıştığında @ilanradari kanalı için:
     - Gece 21:00 - 08:30 arası sessiz saat kuralına uyar.
-    - GÜN BOYUNCA (08:30 - 18:30): Yeni açılan sıcak kamu/İŞKUR ilanlarını sırasıyla
-      tekil 'Flaş İlan Kartı' (Spotlight) olarak paylaşır. Yeni ilan yoksa haftanın rehberini sunar.
-    - AKŞAM (19:00 - 20:30): Günün tüm alımlarını toparlayan 'Günün Özet Tablosu' infografiğini
-      ve doğrudan linkli listesini akşam bülteni olarak paylaşır.
+    - GÜN BOYUNCA (10:00 - 18:30): Yeni açılan sıcak kamu/İŞKUR ilanlarını tekil 'Flaş İlan Kartı'
+      (Spotlight) olarak paylaşır (günde en fazla 2 kaliteli flaş ilan).
+    - AKŞAM (19:00 - 20:59): Günün tüm alımlarını toparlayan 'Günün Özet Tablosu' infografiğini
+      akşam bülteni olarak paylaşır (liste aynıysa mükerrer paylaşmaz, yenilendiyse günceller).
     """
     now_tr = datetime.now(timezone(timedelta(hours=3)))
     h = now_tr.hour
     if h >= 21 or h < 8:
         return
 
-    today_str = now_tr.strftime("%Y-%m-%d")
-    cache = load_ilan_cache()
-    daily = cache.get("daily_dispatched", {})
-    today_list = daily.get(today_str, [])
+    # 1. AKŞAM ÖZET TABLOSU (19:00 - 20:59 arası günde 1 kez veya liste yenilendiyse)
+    if h in (19, 20):
+        send_daily_jobs_report(ILAN_CHANNEL_ID)
 
-    # 1. AKŞAM ÖZET TABLOSU (19:00 - 20:59 arası günde 1 kez)
-    if h in (19, 20) and "daily_table" not in today_list:
-        res = send_daily_jobs_report(ILAN_CHANNEL_ID)
-        if res.get("ok"):
-            today_list.append("daily_table")
-            daily[today_str] = today_list
-            cache["daily_dispatched"] = daily
-            save_ilan_cache(cache)
-
-    # 2. GÜN İÇİ YENİ AÇILAN TEKİL İLANLAR (08:30 - 18:59 arası)
-    elif h in (8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18) and f"spotlight_{h // 2}" not in today_list:
+    # 2. GÜN İÇİ YENİ AÇILAN TEKİL İLANLAR (10:00 - 18:59 arası)
+    elif 10 <= h <= 18:
         res = send_spotlight_job_report(ILAN_CHANNEL_ID)
-        if res.get("ok"):
-            today_list.append(f"spotlight_{h // 2}")
-            daily[today_str] = today_list
-            cache["daily_dispatched"] = daily
-            save_ilan_cache(cache)
-        elif "fallback_guide" not in today_list:
-            # Yeni ilan yoksa günde 1 kez haftanın gününe özel Maaş/Promosyon/Kariyer Rehberi paylaş
-            res_fb = send_fallback_guide_report(ILAN_CHANNEL_ID)
-            if res_fb.get("ok"):
-                today_list.append("fallback_guide")
-                today_list.append(f"spotlight_{h // 2}")
-                daily[today_str] = today_list
-                cache["daily_dispatched"] = daily
-                save_ilan_cache(cache)
+        # Yeni ilan yoksa yalnızca gün ortasında (12:00 - 13:59) ve bugün kanalda henüz hiçbir şey paylaşılmamışsa yedek rehber paylaş
+        if not res.get("ok") and h in (12, 13):
+            send_fallback_guide_report(ILAN_CHANNEL_ID)
 
 
 if __name__ == "__main__":

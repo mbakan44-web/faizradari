@@ -1,8 +1,8 @@
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Optional, Any
 import requests
 from bs4 import BeautifulSoup
 from calculator import LoanOffer, DepositOffer, SpreadOffer, RateDropAlert, format_tl
@@ -498,43 +498,109 @@ def compute_rate_fingerprint(offers) -> List[List]:
     return fp
 
 
-def has_rates_changed_since_last_publish(topic: str, offers) -> Tuple[bool, List[str]]:
+def compute_spread_fingerprint(usd_spreads, gold_spreads) -> List[List]:
+    """Bankaların canlı altın ve dolar makas oranlarından benzersiz parmak izi üretir."""
+    fp = []
+    for s in (gold_spreads or [])[:5]:
+        fp.append(["GOLD_" + s.bank_name, round(float(s.spread_tl), 2)])
+    for s in (usd_spreads or [])[:5]:
+        fp.append(["USD_" + s.bank_name, round(float(s.spread_tl), 2)])
+    return fp
+
+
+def check_topic_dispatch_eligibility(topic: str, current_fingerprint: Any) -> Tuple[bool, str, List[str]]:
     """
-    Bu kategori en son paylaşıldığından beri herhangi bir bankanın oranında değişiklik oldu mu?
-    - Değişiklik yoksa: (False, []) döner -> Mükerrer tablo paylaşımı engellenir!
-    - İlk kez paylaşılıyorsa veya en az 1 bankada oran değiştiyse: (True, [değişen bankalar]) döner.
+    Kullanıcı kuralı:
+    'Eğer o gün aynı paylaşım yapılmış ise tekrar aynı paylaşımı yapmasın.
+     Değişiklik olur ise aynı konu paylaşımı yapsın.'
+
+    Dönüş:
+    (should_publish: bool, reason: str, changed_items: List[str])
+
+    - Eğer bugün bu konu HENÜZ PAYLAŞILMADIYSA -> (True, "first_of_day", [])
+    - Eğer bugün bu konu ZATEN PAYLAŞILDIYSA:
+        - current_fingerprint verilmişse ve oranlar/içerik DEĞİŞTİYSE -> (True, "rates_updated", [değişen bankalar])
+        - current_fingerprint verilmişse ve oranlar/içerik AYNIYSA -> (False, "already_published_today_no_change", [])
+        - parmak izi verilmeyen tekil bülten/analiz gibi konularda bugün yapıldıysa -> (False, "already_published_today", [])
     """
     cache = _load_full_cache()
+    now_tr = datetime.now(timezone(timedelta(hours=3)))
+    today_str = now_tr.strftime("%Y-%m-%d")
+
     pub_map = cache.get("last_published_fingerprints", {})
     prev_entry = pub_map.get(topic)
+
+    # 1. Eğer daha önce hiç paylaşılmamışsa veya BUGÜN henüz hiç paylaşılmamışsa -> İLK PAYLAŞIM: İZİN VER!
+    if not prev_entry or prev_entry.get("date") != today_str:
+        return True, "first_of_day", []
+
+    # 2. Bugün zaten paylaşılmış!
+    old_fp = prev_entry.get("fingerprint")
+
+    # Eğer parmak izi yoksa (bülten, analiz gibi günde 1 kez çalışan formatlar):
+    if not old_fp or current_fingerprint is None:
+        return False, "already_published_today_no_change", []
+
+    # Eğer parmak izi birebir aynıysa -> MÜKERRER! KESİNLİKLE ENGELLE!
+    if old_fp == current_fingerprint:
+        return False, "already_published_today_no_change", []
+
+    # Eğer parmak izi listesiyse değişen bankaları tespit et
+    changed_items = []
+    if isinstance(old_fp, list) and isinstance(current_fingerprint, list):
+        old_dict = {item[0]: item[1] for item in old_fp if isinstance(item, (list, tuple)) and len(item) >= 2}
+        new_dict = {item[0]: item[1] for item in current_fingerprint if isinstance(item, (list, tuple)) and len(item) >= 2}
+        for b, r in new_dict.items():
+            if b not in old_dict or abs(old_dict[b] - r) >= 0.01:
+                clean_b = b.replace("GOLD_", "").replace("USD_", "")
+                if clean_b not in changed_items:
+                    changed_items.append(clean_b)
+
+    # Değişiklik varsa -> GÜNCELLEME OLARAK İZİN VER!
+    if changed_items or old_fp != current_fingerprint:
+        return True, "rates_updated", changed_items
+
+    return False, "already_published_today_no_change", []
+
+
+def record_topic_dispatched(topic: str, current_fingerprint: Any = None) -> None:
+    """Paylaşılan konunun tarihini, saatini ve parmak izini kaydeder."""
+    cache = _load_full_cache()
+    now_tr = datetime.now(timezone(timedelta(hours=3)))
+    today_str = now_tr.strftime("%Y-%m-%d")
+    cutoff_str = (now_tr - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    pub_map = cache.get("last_published_fingerprints", {})
+    pub_map[topic] = {
+        "date": today_str,
+        "time": now_tr.strftime("%H:%M:%S"),
+        "fingerprint": current_fingerprint,
+    }
+    cache["last_published_fingerprints"] = pub_map
+
+    daily_map = cache.get("daily_dispatched", {})
+    daily_map = {k: v for k, v in daily_map.items() if k >= cutoff_str}
+    today_list = daily_map.get(today_str, [])
+    if topic not in today_list:
+        today_list.append(topic)
+    daily_map[today_str] = today_list
+    cache["daily_dispatched"] = daily_map
+    cache["last_dispatched_slot"] = f"{today_str}_{now_tr.strftime('%H')}_{topic}"
+    cache["last_dispatched_at"] = now_tr.strftime("%Y-%m-%d %H:%M:%S")
+
+    _save_full_cache(cache)
+
+
+def has_rates_changed_since_last_publish(topic: str, offers) -> Tuple[bool, List[str]]:
+    """Geriye dönük uyumluluk: check_topic_dispatch_eligibility üzerinden çalışır."""
     new_fp = compute_rate_fingerprint(offers)
-
-    if not prev_entry or not prev_entry.get("fingerprint"):
-        return True, []
-
-    old_fp = prev_entry["fingerprint"]
-    if old_fp == new_fp:
-        return False, []
-
-    old_dict = {b: r for b, r in old_fp}
-    new_dict = {b: r for b, r in new_fp}
-    changed_banks = []
-    for b, r in new_dict.items():
-        if b not in old_dict or abs(old_dict[b] - r) >= 0.01:
-            changed_banks.append(b)
-    return True, changed_banks
+    eligible, reason, changed_banks = check_topic_dispatch_eligibility(topic, new_fp)
+    return eligible, changed_banks
 
 
 def mark_rates_published(topic: str, offers) -> None:
-    """Paylaşılan tablonun oran parmak izini önbelleğe kaydeder."""
-    cache = _load_full_cache()
-    pub_map = cache.get("last_published_fingerprints", {})
-    pub_map[topic] = {
-        "date": datetime.now().strftime("%Y-%m-%d"),
-        "fingerprint": compute_rate_fingerprint(offers),
-    }
-    cache["last_published_fingerprints"] = pub_map
-    _save_full_cache(cache)
+    """Geriye dönük uyumluluk: record_topic_dispatched üzerinden çalışır."""
+    record_topic_dispatched(topic, compute_rate_fingerprint(offers))
 
 
 def get_bank_spread_offers() -> Tuple[List[SpreadOffer], List[SpreadOffer]]:
