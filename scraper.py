@@ -418,83 +418,217 @@ def get_consumer_loan_offers(principal: float = 100_000, months: int = 12) -> Li
     return offers
 
 
+def _scrape_hangikredi_deposit_products(principal: float = 500_000, days: int = 32) -> Tuple[List[DepositOffer], List[DepositOffer]]:
+    """
+    HangiKredi'nin canlı tutar+vade hesaplama motorundan tüm banka mevduat ürünlerini çeker ve
+    KESİN OLARAK iki ayrı kategoriye ayırır:
+      1. vadeli_offers: Klasik 32 Günlük Vadeli Mevduat (vadesizde boşta para kesintisi YOK)
+      2. gunluk_offers: Günlük / Gecelik Kazandıran Hesaplar (vadesizde tutulan alt limit ve stopaj
+         düşülmüş GERÇEK netProfit değeriyle birlikte!)
+    """
+    amt = int(round(principal))
+    if amt not in (100_000, 250_000, 500_000, 1_000_000, 2_000_000):
+        amt = 500_000
+    url = f"https://www.hangikredi.com/yatirim-araclari/mevduat-faiz-oranlari/hesaplama/{amt}-tl-{int(days)}-gunde-ne-kadar-faiz-getirir"
+
+    vadeli_map: Dict[str, DepositOffer] = {}
+    gunluk_map: Dict[str, DepositOffer] = {}
+
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=12)
+        if r.status_code != 200:
+            return [], []
+
+        txt = r.text.replace('\\"', '"')
+        idx = txt.find('"initialDepositListData":{"products":[')
+        if idx < 0:
+            return [], []
+
+        start = txt.find("[", idx)
+        dec = json.JSONDecoder()
+        products, _ = dec.raw_decode(txt, start)
+
+        scale = float(principal) / float(amt) if amt > 0 else 1.0
+
+        for p in products:
+            b_obj = p.get("bank")
+            raw_bank = b_obj.get("name", "") if isinstance(b_obj, dict) else (p.get("bankName") or "")
+            if not raw_bank:
+                continue
+            low_b = raw_bank.lower()
+            if any(skip in low_b for skip in ("fenerpara", "gspara")):
+                continue
+
+            rate = float(p.get("interestRate") or 0.0)
+            net_profit = float(p.get("netProfit") or 0.0) * scale
+            if not (20.0 <= rate <= 65.0) or net_profit <= 0:
+                continue
+
+            pname = str(p.get("productName") or "").strip()
+            badge = str(p.get("productTypeBadge") or "").strip()
+            dt = int(p.get("depositType") or 2)
+
+            norm_b = normalize_bank_name(raw_bank)
+            is_daily = (
+                dt in (3, 5)
+                or "günlük" in pname.lower()
+                or "gunluk" in pname.lower()
+                or "günlük" in badge.lower()
+                or "gecelik" in pname.lower()
+            )
+
+            if is_daily:
+                offer = DepositOffer(
+                    bank_name=norm_b,
+                    annual_rate=rate,
+                    principal=principal,
+                    days=days,
+                    product_name=pname,
+                    deposit_mode="gunluk",
+                    actual_net_return=round(net_profit, 2),
+                )
+                prev = gunluk_map.get(norm_b)
+                if prev is None or offer.net_return > prev.net_return:
+                    gunluk_map[norm_b] = offer
+            else:
+                offer = DepositOffer(
+                    bank_name=norm_b,
+                    annual_rate=rate,
+                    principal=principal,
+                    days=days,
+                    product_name=pname,
+                    deposit_mode="vadeli",
+                    actual_net_return=round(net_profit, 2),
+                )
+                prev = vadeli_map.get(norm_b)
+                if prev is None or offer.net_return > prev.net_return:
+                    vadeli_map[norm_b] = offer
+    except Exception:
+        return [], []
+
+    vadeli_list = sorted(vadeli_map.values(), key=lambda x: (x.net_return, x.annual_rate), reverse=True)
+    gunluk_list = sorted(gunluk_map.values(), key=lambda x: (x.net_return, x.annual_rate), reverse=True)
+    return vadeli_list, gunluk_list
+
+
 def _scrape_deposit_rates() -> Dict[str, float]:
-    """HangiKredi ve TeklifimGelsin üzerinden güncel TL vadeli mevduat faiz oranlarını canlı çeker."""
-    scraped: Dict[str, float] = {}
-
-    # Kaynak 1: HangiKredi mevduat tablosu
-    try:
-        r = requests.get("https://www.hangikredi.com/yatirim-araclari/mevduat-faiz-oranlari", headers=HEADERS, timeout=10)
-        if r.status_code == 200:
-            soup = BeautifulSoup(r.text, "html.parser")
-            for tr in soup.find_all("tr"):
-                parts = [p.strip() for p in tr.get_text("|", strip=True).split("|") if p.strip()]
-                if len(parts) >= 2 and "%" in parts[1]:
-                    raw_bank = parts[0]
-                    low_b = raw_bank.lower()
-                    if any(skip in low_b for skip in ("aya kadar", "yıl", "vade", "banka", "fenerpara", "gspara")):
-                        continue
-                    nums = re.findall(r"%\s*([0-9]{2}(?:[,\.][0-9]{1,2})?)", parts[1])
-                    vals = [float(n.replace(",", ".")) for n in nums]
-                    valid_vals = [v for v in vals if 25.0 <= v <= 58.0]
-                    if valid_vals:
-                        max_rate = max(valid_vals)
-                        norm_b = normalize_bank_name(raw_bank)
-                        if norm_b not in scraped or max_rate > scraped[norm_b]:
-                            scraped[norm_b] = max_rate
-    except Exception:
-        pass
-
-    # Kaynak 2: TeklifimGelsin mevduat doğrulama
-    try:
-        r2 = requests.get("https://teklifimgelsin.com/mevduat", headers=HEADERS, timeout=8)
-        if r2.status_code == 200:
-            matches = re.findall(r'"bank":\s*"([^"]+)"[\s\S]{1,180}?"interest_rate":\s*([0-9\.]+)', r2.text)
-            for raw_b, rate in matches:
-                r_val = float(rate)
-                if 25.0 <= r_val <= 58.0:
-                    norm_b = normalize_bank_name(raw_b)
-                    if norm_b not in scraped or r_val > scraped[norm_b]:
-                        scraped[norm_b] = r_val
-    except Exception:
-        pass
-
-    return clean_and_deduplicate_rates(scraped, mode="max")
+    """Yedek fallback: HangiKredi mevduat tablosundan genel oranları çeker."""
+    vadeli, _ = _scrape_hangikredi_deposit_products(500_000, 32)
+    if vadeli:
+        return {o.bank_name: o.annual_rate for o in vadeli}
+    return {}
 
 
-def get_deposit_offers(principal: float = 500_000, days: int = 32) -> Tuple[List[DepositOffer], List[Dict]]:
-    """500.000 TL 32 Gün Vadeli Mevduat net getiri tekliflerini ve %0 faizli nakit fırsatlarını döndürür."""
+def get_deposit_offers(
+    principal: float = 500_000,
+    days: int = 32,
+    mode: str = "vadeli",
+) -> Tuple[List[DepositOffer], List[Dict]]:
+    """
+    Mevduat tekliflerini iki ayrı ve doğru kategoride döndürür:
+      - mode="vadeli": Klasik 32 Günlük Vadeli Mevduat (vadesiz alt limit kesintisi YOK)
+      - mode="gunluk": Günlük / Gecelik Mevduat (vadesizde boşta kalan tutar düşülmüş GERÇEK net kazanç!)
+    """
     cache = _load_full_cache()
-    live_rates = _scrape_deposit_rates()
+    vadeli_live, gunluk_live = _scrape_hangikredi_deposit_products(principal=principal, days=days)
 
-    if len(live_rates) >= 5:
-        rates = live_rates
-    else:
-        base_rates = clean_and_deduplicate_rates(DEFAULT_RATES["mevduat"], mode="max")
-        cached_rates = clean_and_deduplicate_rates(cache.get("mevduat_oranlari", {}), mode="max")
-        rates = dict(cached_rates) if cached_rates else dict(base_rates)
-        rates.update(live_rates)
-        rates = clean_and_deduplicate_rates(rates, mode="max")
+    if vadeli_live:
+        cache["mevduat_vadeli_detay"] = [
+            {
+                "bank_name": o.bank_name,
+                "annual_rate": o.annual_rate,
+                "product_name": o.product_name,
+                "actual_net_500k": round(o.net_return * (500_000.0 / float(principal)), 2) if principal > 0 else o.net_return,
+            }
+            for o in vadeli_live[:12]
+        ]
+        cache["mevduat_oranlari"] = {o.bank_name: o.annual_rate for o in vadeli_live}
+    if gunluk_live:
+        cache["mevduat_gunluk_detay"] = [
+            {
+                "bank_name": o.bank_name,
+                "annual_rate": o.annual_rate,
+                "product_name": o.product_name,
+                "actual_net_500k": round(o.net_return * (500_000.0 / float(principal)), 2) if principal > 0 else o.net_return,
+            }
+            for o in gunluk_live[:12]
+        ]
 
-    cache["mevduat_oranlari"] = rates
-    _save_full_cache(cache)
+    if vadeli_live or gunluk_live:
+        _save_full_cache(cache)
 
+    if mode == "gunluk":
+        if len(gunluk_live) >= 4:
+            return gunluk_live[:8], ZERO_INTEREST_OFFERS
+        cached_g = cache.get("mevduat_gunluk_detay", [])
+        if cached_g:
+            scale = float(principal) / 500_000.0
+            offers = [
+                DepositOffer(
+                    bank_name=c["bank_name"],
+                    annual_rate=float(c["annual_rate"]),
+                    principal=principal,
+                    days=days,
+                    product_name=c.get("product_name", "Günlük Hesap"),
+                    deposit_mode="gunluk",
+                    actual_net_return=round(float(c["actual_net_500k"]) * scale, 2) if c.get("actual_net_500k") else None,
+                )
+                for c in cached_g
+            ]
+            offers.sort(key=lambda x: x.net_return, reverse=True)
+            return offers[:8], ZERO_INTEREST_OFFERS
+        return [], ZERO_INTEREST_OFFERS
+
+    # Varsayılan: mode == "vadeli" (32 Günlük Klasik Vadeli Mevduat)
+    if len(vadeli_live) >= 4:
+        return vadeli_live[:8], ZERO_INTEREST_OFFERS
+
+    cached_v = cache.get("mevduat_vadeli_detay", [])
+    if cached_v:
+        scale = float(principal) / 500_000.0
+        offers = [
+            DepositOffer(
+                bank_name=c["bank_name"],
+                annual_rate=float(c["annual_rate"]),
+                principal=principal,
+                days=days,
+                product_name=c.get("product_name", "Vadeli Hesap"),
+                deposit_mode="vadeli",
+                actual_net_return=round(float(c["actual_net_500k"]) * scale, 2) if c.get("actual_net_500k") else None,
+            )
+            for c in cached_v
+        ]
+        offers.sort(key=lambda x: x.net_return, reverse=True)
+        return offers[:8], ZERO_INTEREST_OFFERS
+
+    # Son çare fallback
+    base_rates = clean_and_deduplicate_rates(cache.get("mevduat_oranlari") or DEFAULT_RATES["mevduat"], mode="max")
     offers = [
-        DepositOffer(bank_name=bank, annual_rate=float(rate), principal=principal, days=days)
-        for bank, rate in rates.items()
+        DepositOffer(bank_name=bank, annual_rate=float(rate), principal=principal, days=days, deposit_mode="vadeli")
+        for bank, rate in base_rates.items()
     ]
-    offers.sort(key=lambda x: x.annual_rate, reverse=True)
+    offers.sort(key=lambda x: x.net_return, reverse=True)
     return offers[:8], ZERO_INTEREST_OFFERS
 
 
+def get_daily_deposit_offers(principal: float = 500_000, days: int = 32) -> Tuple[List[DepositOffer], List[Dict]]:
+    """Günlük (gecelik) mevduat hesaplarını vadesiz alt limit düşülmüş GERÇEK net kazanca göre döndürür."""
+    return get_deposit_offers(principal=principal, days=days, mode="gunluk")
+
+
 def compute_rate_fingerprint(offers) -> List[List]:
-    """İlk 8 banka ve faiz oranlarından benzersiz parmak izi (fingerprint) üretir."""
+    """İlk 8 banka ve oran/gerçek net kazançtan benzersiz parmak izi (fingerprint) üretir."""
     fp = []
     for o in offers[:8]:
         rate = getattr(o, "monthly_rate", None)
         if rate is None:
             rate = getattr(o, "annual_rate", 0.0)
-        fp.append([o.bank_name, round(float(rate), 2)])
+        if getattr(o, "deposit_mode", "") == "gunluk":
+            # Günlük hesapta hem tabela faizi hem vadesiz alt limit sonrası gerçek net kazanç (25 TL adımla) takip edilir
+            net_bucket = int(round(float(o.net_return) / 25.0) * 25)
+            fp.append([o.bank_name, round(float(rate), 2), net_bucket])
+        else:
+            fp.append([o.bank_name, round(float(rate), 2)])
     return fp
 
 
@@ -592,14 +726,53 @@ def record_topic_dispatched(topic: str, current_fingerprint: Any = None) -> None
 
 
 def has_rates_changed_since_last_publish(topic: str, offers) -> Tuple[bool, List[str]]:
-    """Geriye dönük uyumluluk: check_topic_dispatch_eligibility üzerinden çalışır."""
+    """
+    Oran tabloları (ihtiyac, konut, tasit, mevduat, gunluk_mevduat) için kesin kural:
+      1. Oranlarda (veya günlük mevduatta vadesiz alt limit sonrası gerçek net kazançta)
+         son paylaşımdan bu yana HİÇ DEĞİŞİKLİK YOKSA -> (False, []) döner (asla mükerrer paylaşmaz).
+      2. 32 Günlük Vadeli ('mevduat') ve Günlük Mevduat ('gunluk_mevduat') en fazla GÜNDE 1 KEZ paylaşılır.
+      3. En az 1 bankada değişiklik varsa ve günlük limit dolmadıysa -> (True, [değişen bankalar]) döner.
+    """
+    cache = _load_full_cache()
+    now_tr = datetime.now(timezone(timedelta(hours=3)))
+    today_str = now_tr.strftime("%Y-%m-%d")
+
+    pub_map = cache.get("last_published_fingerprints", {})
+    prev_entry = pub_map.get(topic)
     new_fp = compute_rate_fingerprint(offers)
-    eligible, reason, changed_banks = check_topic_dispatch_eligibility(topic, new_fp)
-    return eligible, changed_banks
+
+    if not prev_entry or not prev_entry.get("fingerprint"):
+        return True, []
+
+    # Mevduat (32 günlük) ve Günlük Mevduat için günde en fazla 1 kez kuralı
+    if topic in ("mevduat", "gunluk_mevduat") and prev_entry.get("date") == today_str:
+        return False, []
+
+    old_fp = prev_entry["fingerprint"]
+    if old_fp == new_fp:
+        return False, []
+
+    old_dict = {item[0]: tuple(item[1:]) for item in old_fp if isinstance(item, (list, tuple)) and len(item) >= 2}
+    new_dict = {item[0]: tuple(item[1:]) for item in new_fp if isinstance(item, (list, tuple)) and len(item) >= 2}
+    changed_banks = []
+    for b, vals in new_dict.items():
+        if b not in old_dict:
+            changed_banks.append(b)
+            continue
+        old_vals = old_dict[b]
+        if abs(float(old_vals[0]) - float(vals[0])) >= 0.01:
+            changed_banks.append(b)
+        elif len(vals) >= 2 and len(old_vals) >= 2 and abs(float(old_vals[1]) - float(vals[1])) >= 25.0:
+            changed_banks.append(b)
+
+    if not changed_banks:
+        return False, []
+
+    return True, changed_banks
 
 
 def mark_rates_published(topic: str, offers) -> None:
-    """Geriye dönük uyumluluk: record_topic_dispatched üzerinden çalışır."""
+    """Paylaşılan tablonun oran parmak izini önbelleğe kaydeder."""
     record_topic_dispatched(topic, compute_rate_fingerprint(offers))
 
 

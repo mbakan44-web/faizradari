@@ -1048,62 +1048,102 @@ def build_loan_x_text(offers, changed_banks: List[str] = None) -> str:
     return "\n".join(lines)
 
 
-def build_deposit_caption(deposits, zero_offers, tickers) -> str:
+def build_deposit_caption(deposits, zero_offers, tickers, deposit_mode: str = "vadeli") -> str:
     now_str = datetime.now().strftime("%d.%m.%Y • %H:%M")
     principal_str = format_tl(deposits[0].principal)
     days = deposits[0].days
+    is_daily = deposit_mode == "gunluk" or getattr(deposits[0], "deposit_mode", "vadeli") == "gunluk"
 
     best_d = deposits[0]
-    lines = [
-        f"💰 <b>{principal_str} Mevduat {days} Günde Net +{format_tl(best_d.net_return)} Kazandırıyor! ({best_d.bank_name} %{best_d.annual_rate:.1f})</b>",
-        f"📈 <i>%17,5 Stopaj Düşülmüş Güncel Net Getiriler ({now_str}):</i>",
-    ]
+    best_r = f"%{best_d.annual_rate:.2f}".replace(".", ",")
+    if is_daily:
+        lines = [
+            f"⚡ <b>GÜNLÜK (GECELİK) FAİZ GERÇEK NET KAZANÇ: {principal_str} {days} Günde En Çok +{format_tl(best_d.net_return)} Getiriyor! ({best_d.bank_name})</b>",
+            f"📊 <i>Vadesizde boşta tutulan alt limit ve stopaj düşülmüş gerçek net getiriler ({now_str}):</i>",
+        ]
+    else:
+        lines = [
+            f"💰 <b>{days} GÜNLÜK KLASİK VADELİ MEVDUAT: {principal_str} Net +{format_tl(best_d.net_return)} Kazandırıyor! ({best_d.bank_name} {best_r})</b>",
+            f"📈 <i>Vadesiz kesintisi olmayan klasik vadeli net getirileri ({now_str}):</i>",
+        ]
+
     medals = ["🥇", "🥈", "🥉", "4️⃣", "5️⃣"]
     for idx, dep in enumerate(deposits[:5]):
-        rate_s = f"%{dep.annual_rate:.1f}".replace(".", ",")
-        lines.append(
-            f"{medals[idx]} <b>{dep.bank_name}</b> ({rate_s}) ➔ Net Kazanç: <b>+{format_tl(dep.net_return)}</b> | Toplam: <code>{format_tl(dep.total_balance)}</code>"
-        )
+        rate_s = f"%{dep.annual_rate:.2f}".replace(".", ",")
+        pname = f" ({dep.product_name})" if getattr(dep, "product_name", "") else ""
+        if is_daily:
+            eff_s = f"%{dep.effective_annual_rate:.1f}".replace(".", ",")
+            lines.append(
+                f"{medals[idx]} <b>{dep.bank_name}</b>{pname} | Tabela {rate_s} ➔ Efektif <b>{eff_s}</b> | Gerçek Net: <b>+{format_tl(dep.net_return)}</b>"
+            )
+        else:
+            lines.append(
+                f"{medals[idx]} <b>{dep.bank_name}</b>{pname} ({rate_s}) ➔ Net Kazanç: <b>+{format_tl(dep.net_return)}</b> | Toplam: <code>{format_tl(dep.total_balance)}</code>"
+            )
 
     if zero_offers:
         lines.append("\n🔥 <b>Yeni Müşterilere Özel %0 Faizli Nakit Fırsatları:</b>")
         for item in zero_offers[:4]:
             lines.append(f"• <b>{item['bank']}:</b> {item['amount']} ({item['term']})")
 
-    lines.append(
-        "\n⚠️ <i>Yasal Uyarı: Mevduat oranları ve hoş geldin kampanyaları müşteri segmentine göre değişebilir, "
-        "yatırım tavsiyesi değildir.</i>"
-    )
+    if is_daily:
+        lines.append(
+            "\n⚠️ <i>Not: Günlük (gecelik) hesaplarda bankaların vadesizde boşta tuttuğu alt limit kesintileri "
+            "hesaba katılarak gerçek net getiri sıralanmıştır. Yatırım tavsiyesi değildir.</i>"
+        )
+    else:
+        lines.append(
+            "\n⚠️ <i>Yasal Uyarı: Klasik vadeli mevduat oranları bankaların yeni müşteri / e-mevduat koşullarına "
+            "göre değişebilir, yatırım tavsiyesi değildir.</i>"
+        )
     return "\n".join(lines)
 
 
-def build_deposit_x_text(deposits, changed_banks: List[str] = None) -> str:
+def build_deposit_x_text(deposits, changed_banks: List[str] = None, deposit_mode: str = "vadeli") -> str:
     import random
     principal_str = format_tl(deposits[0].principal)
     days = deposits[0].days
     best = deposits[0]
+    is_daily = deposit_mode == "gunluk" or getattr(deposits[0], "deposit_mode", "vadeli") == "gunluk"
+
+    if is_daily:
+        if changed_banks:
+            b_str = ", ".join(changed_banks[:3])
+            hook = f"Günlük (gecelik) faiz oranları güncellendi ({b_str}). {principal_str} için vadesiz alt limit düşüldükten sonra en yüksek {days} günlük gerçek net getiri {format_tl(best.net_return)} oldu."
+        else:
+            hook = f"Günlük (gecelik) faizde tabela oranına değil, vadesizde boşta kalan tutar düşüldükten sonraki gerçek net kazanca bakın ({principal_str} / {days} gün):"
+        lines = [
+            hook + "\n",
+            "Vadesiz alt limit düşülmüş en yüksek gerçek net kazançlar:",
+        ]
+        for d in deposits[:3]:
+            r_s = f"%{d.annual_rate:.2f}".replace(".", ",")
+            eff_s = f"%{d.effective_annual_rate:.1f}".replace(".", ",")
+            lines.append(f"• {d.bank_name} (Tabela {r_s} / Efektif {eff_s}): Gerçek Net +{format_tl(d.net_return)}")
+        lines.append("\nSiz günlük (esnek) faizi mi tercih ediyorsunuz, yoksa klasik 32 günlük vadeli mevduatı mı?")
+        return "\n".join(lines)
 
     if changed_banks:
         b_str = ", ".join(changed_banks[:3])
-        hook = f"Mevduat faizleri güncellendi ({b_str}). {principal_str} anaparanın {days} günlük en yüksek net getirisi {format_tl(best.net_return)} oldu."
+        hook = f"32 günlük klasik vadeli mevduat faizleri güncellendi ({b_str}). {principal_str} anaparanın vadesiz kesintisiz en yüksek net getirisi {format_tl(best.net_return)} oldu."
     else:
         hooks = [
-            f"{principal_str} anapara {days} günde bankalarda (%17,5 stopaj sonrası) net kaç TL kazandırıyor?",
-            f"Vadeli mevduatta güncel oranlar: {principal_str} için en yüksek net getiri {format_tl(best.net_return)} seviyesinde.",
+            f"{principal_str} anapara 32 günlük klasik vadeli mevduatta (vadesiz kesintisi olmadan) net kaç TL kazandırıyor?",
+            f"32 günlük klasik vadeli mevduatta güncel oranlar: {principal_str} için en yüksek net getiri {format_tl(best.net_return)} seviyesinde.",
         ]
         hook = random.choice(hooks)
 
     lines = [
         hook + "\n",
-        f"Güncel en yüksek {days} günlük net kazançlar:",
+        f"Güncel en yüksek {days} günlük klasik vadeli net kazançlar:",
     ]
     for d in deposits[:3]:
-        r_s = f"%{d.annual_rate:.1f}".replace(".", ",")
+        r_s = f"%{d.annual_rate:.2f}".replace(".", ",")
         lines.append(f"• {d.bank_name} ({r_s}): Net +{format_tl(d.net_return)}")
 
     questions = [
-        "\nSizce mevcut mevduat getirileri enflasyona karşı koruyor mu?",
-        "\nBugün nakdiniz olsa mevduatta mı tutardınız, yoksa altın/dövizde mi?",
+        "\nSizce mevcut 32 günlük vadeli mevduat getirileri enflasyona karşı koruyor mu?",
+        "\nBugün nakdiniz olsa klasik vadeli mevduatta mı tutardınız, yoksa günlük faiz veya altında mı?",
     ]
     lines.append(random.choice(questions))
     return "\n".join(lines)
@@ -1373,34 +1413,45 @@ def send_deposit_report(
     days: int = 32,
     target_chat_id: str = CHANNEL_ID,
     force_publish: bool = False,
+    deposit_mode: str = "vadeli",
 ) -> dict:
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] Mevduat verileri çekiliyor ({format_tl(principal)} / {days} Gün)...")
+    is_daily = deposit_mode == "gunluk"
+    topic_key = "gunluk_mevduat" if is_daily else "mevduat"
+    mode_lbl = "GÜNLÜK (GECELİK) MEVDUAT" if is_daily else "32 GÜNLÜK KLASİK VADELİ MEVDUAT"
+
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] {mode_lbl} verileri çekiliyor ({format_tl(principal)} / {days} Gün)...")
     tickers = fetch_market_tickers()
-    deposits, zero_offers = get_deposit_offers(principal=principal, days=days)
+    deposits, zero_offers = get_deposit_offers(principal=principal, days=days, mode=deposit_mode)
+    if not deposits:
+        print(f"[UYARI] {mode_lbl} için geçerli veri alınamadı.")
+        return {"ok": False, "skipped": True, "reason": "no_data"}
 
     changed_banks: List[str] = []
     if target_chat_id == CHANNEL_ID and not force_publish:
-        changed, changed_banks = has_rates_changed_since_last_publish("mevduat", deposits)
+        changed, changed_banks = has_rates_changed_since_last_publish(topic_key, deposits)
         if not changed:
-            print("[ORAN DEĞİŞİKLİĞİ YOK] Mevduat faiz oranlarında değişiklik yok. Mükerrer paylaşım engellendi!")
+            print(f"[ORAN DEĞİŞİKLİĞİ YOK / GÜNLÜK LİMİT] {mode_lbl} oranlarında değişiklik yok veya bugün zaten paylaşıldı. Mükerrer paylaşım engellendi!")
             return {"ok": True, "skipped": True, "reason": "no_rate_change"}
 
+    out_name = "latest_daily_deposit_table.png" if is_daily else "latest_deposit_table.png"
     img_path = render_deposit_table_image(
         deposits=deposits,
         zero_offers=zero_offers,
         tickers=tickers,
-        output_path=str(Path(__file__).parent / "latest_deposit_table.png"),
+        output_path=str(Path(__file__).parent / out_name),
+        deposit_mode=deposit_mode,
     )
-    caption = build_deposit_caption(deposits, zero_offers, tickers)
+    caption = build_deposit_caption(deposits, zero_offers, tickers, deposit_mode=deposit_mode)
     if changed_banks:
-        caption = f"🔄 <b>MEVDUAT ORANLARI GÜNCELLENDİ ({', '.join(changed_banks[:3])})</b>\n" + caption
+        upd_title = "GÜNLÜK FAİZ ORANLARI GÜNCELLENDİ" if is_daily else "32 GÜNLÜK VADELİ MEVDUAT GÜNCELLENDİ"
+        caption = f"🔄 <b>{upd_title} ({', '.join(changed_banks[:3])})</b>\n" + caption
 
     markup = _default_reply_markup() if target_chat_id == CHANNEL_ID else _interactive_menu_markup()
     result = _post_photo_to_telegram(img_path, caption, target_chat_id=target_chat_id, reply_markup=markup)
     if target_chat_id == CHANNEL_ID:
-        mark_rates_published("mevduat", deposits)
-        attach_img = img_path if should_attach_image_to_x("mevduat") else None
-        post_to_x(attach_img, build_deposit_x_text(deposits, changed_banks=changed_banks))
+        mark_rates_published(topic_key, deposits)
+        attach_img = img_path if should_attach_image_to_x(topic_key) else None
+        post_to_x(attach_img, build_deposit_x_text(deposits, changed_banks=changed_banks, deposit_mode=deposit_mode))
         post_to_whatsapp(img_path, caption)
 
         best = deposits[0]
@@ -1408,30 +1459,49 @@ def send_deposit_report(
             {
                 "rank": str(i + 1),
                 "title": d.bank_name,
-                "sub": f"Net Kazanç: +{format_tl(d.net_return)}",
-                "value": f"%{d.annual_rate:.1f}".replace(".", ","),
+                "sub": (f"Tabela %{d.annual_rate:.1f} • Gerçek Net: +{format_tl(d.net_return)}" if is_daily else f"Net Kazanç: +{format_tl(d.net_return)}"),
+                "value": (f"%{d.effective_annual_rate:.1f}".replace(".", ",") if is_daily else f"%{d.annual_rate:.2f}".replace(".", ",")),
                 "highlight": i == 0,
             }
             for i, d in enumerate(deposits[:5])
         ]
         second_d = deposits[1] if len(deposits) > 1 else best
-        v_script_dep = (
-            f"{format_tl(principal)} mevduatta güncel net kazançlar belli oldu! "
-            f"Stopaj sonrası en yüksek getiri %{best.annual_rate:.1f} ile {best.bank_name} tarafında, ayda net {format_tl(best.net_return)}. "
-            f"İkinci sırada {second_d.bank_name} var. "
-            f"Paranı değerlendirmeden önce bu tabloyu mutlaka kaydet!"
-        )
-        reel_data = {
-            "tag": f"CANLI MEVDUAT • {_tr_short_date()}",
-            "hook_line1": f"{format_tl(principal)} MEVDUATTA",
-            "hook_line2": f"AYLIK NET +{format_tl(best.net_return)}!",
-            "subtitle": f"{days} günlük vade • %17,5 stopaj sonrası net kazanç",
-            "rows": reel_rows,
-            "cta_text": "KAYDET — Banka seçmeden önce lazım olur!",
-            "question_text": "Birikimin mevduatta mı, altında mı? Yorumlara yaz!",
-            "voice_script": v_script_dep,
-        }
-        dispatch_to_buffer_omnichannel(img_path, "GÜNCEL MEVDUAT FAİZLERİ", topic="mevduat", reel_data=reel_data)
+        if is_daily:
+            v_script_dep = (
+                f"{format_tl(principal)} günlük faizde tabela oranına aldanmayın! "
+                f"Vadesizde boşta kalan tutar düşüldüğünde 32 günde en yüksek gerçek net kazanç {best.bank_name} tarafında {format_tl(best.net_return)}. "
+                f"İkinci sırada {second_d.bank_name} var. "
+                f"Günlük hesap açmadan önce gerçek net listeyi mutlaka kaydet!"
+            )
+            reel_data = {
+                "tag": f"GÜNLÜK FAİZ GERÇEK NET • {_tr_short_date()}",
+                "hook_line1": "GÜNLÜK FAİZDE",
+                "hook_line2": f"GERÇEK NET +{format_tl(best.net_return)}!",
+                "subtitle": f"{format_tl(principal)} • Vadesiz alt limit ve stopaj düşülmüş {days} günlük net",
+                "rows": reel_rows,
+                "cta_text": "KAYDET — Tabela oranına değil gerçek nete bak!",
+                "question_text": "Günlük faiz mi daha avantajlı, klasik 32 günlük vadeli mi? Yorumlara yaz!",
+                "voice_script": v_script_dep,
+            }
+            dispatch_to_buffer_omnichannel(img_path, "GÜNLÜK FAİZ GERÇEK NET KAZANÇ", topic="gunluk_mevduat", reel_data=reel_data)
+        else:
+            v_script_dep = (
+                f"{format_tl(principal)} klasik 32 günlük vadeli mevduatta güncel net kazançlar belli oldu! "
+                f"Vadesiz kesintisi olmadan en yüksek getiri %{best.annual_rate:.2f} ile {best.bank_name} tarafında, net {format_tl(best.net_return)}. "
+                f"İkinci sırada {second_d.bank_name} var. "
+                f"Paranı değerlendirmeden önce bu tabloyu mutlaka kaydet!"
+            )
+            reel_data = {
+                "tag": f"32 GÜNLÜK VADELİ MEVDUAT • {_tr_short_date()}",
+                "hook_line1": f"{format_tl(principal)} VADELİDE",
+                "hook_line2": f"32 GÜN NET +{format_tl(best.net_return)}!",
+                "subtitle": f"Klasik {days} gün vadeli • Vadesiz kesintisiz net kazanç",
+                "rows": reel_rows,
+                "cta_text": "KAYDET — Banka seçmeden önce lazım olur!",
+                "question_text": "Birikimin klasik vadeli mevduatta mı, günlük faizde mi? Yorumlara yaz!",
+                "voice_script": v_script_dep,
+            }
+            dispatch_to_buffer_omnichannel(img_path, "32 GÜNLÜK VADELİ MEVDUAT", topic="mevduat", reel_data=reel_data)
     return result
 
 
@@ -2908,9 +2978,9 @@ def check_and_set_dispatch_lock(slot_topic: str) -> bool:
         today_str = now.strftime("%Y-%m-%d")
         cutoff_str = (now - timedelta(days=7)).strftime("%Y-%m-%d")
 
-        # Oran tabloları (ihtiyac, konut, tasit, mevduat, makas) send_* fonksiyonları içinde
-        # check_topic_dispatch_eligibility ile kontrol edilir; oran değiştiyse gün içi tekrar paylaşılabilir.
-        rate_topics = {"ihtiyac", "konut", "tasit", "konut_tasit", "mevduat", "makas"}
+        # Oran tabloları (ihtiyac, konut, tasit, mevduat, gunluk_mevduat, makas) send_* fonksiyonları içinde
+        # parmak izi kontrolü ile yönetilir; oran değiştiyse paylaşılır, değişmediyse engellenir.
+        rate_topics = {"ihtiyac", "konut", "tasit", "konut_tasit", "mevduat", "gunluk_mevduat", "makas"}
         if slot_topic in rate_topics:
             return False
 
@@ -2978,7 +3048,9 @@ if __name__ == "__main__":
     elif "--tasit" in sys.argv:
         send_loan_report(loan_type="tasit", principal=400_000, months=36, force_publish="--force" in sys.argv)
     elif "--mevduat" in sys.argv:
-        send_deposit_report(principal=500_000, days=32, force_publish="--force" in sys.argv)
+        send_deposit_report(principal=500_000, days=32, force_publish="--force" in sys.argv, deposit_mode="vadeli")
+    elif "--gunluk-mevduat" in sys.argv:
+        send_deposit_report(principal=500_000, days=32, force_publish="--force" in sys.argv, deposit_mode="gunluk")
     elif "--haftalik" in sys.argv or "--karne" in sys.argv:
         send_weekly_recap_report()
     elif "--oto-haber-onizleme" in sys.argv:
@@ -3148,7 +3220,16 @@ if __name__ == "__main__":
         elif target_topic == "haftalik":
             send_weekly_recap_report()
         elif target_topic == "mevduat":
-            send_deposit_report(principal=500_000, days=32, force_publish=is_force)
+            send_deposit_report(principal=500_000, days=32, force_publish=is_force, deposit_mode="vadeli")
+        elif target_topic == "gunluk_mevduat":
+            send_deposit_report(principal=500_000, days=32, force_publish=is_force, deposit_mode="gunluk")
+
+        # 4. Günlük (Gecelik) Mevduat Değişim Kontrolü (Günde en fazla 1 kez, saat 10:00-15:59 arası, YALNIZCA oran/net değiştiyse!)
+        if not is_force and 10 <= tr_hour <= 15 and target_topic != "gunluk_mevduat":
+            try:
+                send_deposit_report(principal=500_000, days=32, force_publish=False, deposit_mode="gunluk")
+            except Exception as ge:
+                print(f"[UYARI] Günlük mevduat değişim kontrol hatası: {ge}")
     elif "--check-rate-changes" in sys.argv:
         alerts = check_all_loan_rates_for_changes()
         if alerts:

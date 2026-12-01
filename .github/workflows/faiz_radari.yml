@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: 'Gönderilecek tablo konusu (bulten, analiz, ihtiyac, tasit, konut, makas, mevduat)'
+        description: 'Gönderilecek tablo konusu (bulten, analiz, ihtiyac, tasit, konut, makas, mevduat, gunluk_mevduat)'
         required: false
         default: 'auto'
   repository_dispatch:

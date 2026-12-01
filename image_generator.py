@@ -204,43 +204,58 @@ def render_deposit_table_image(
     zero_offers: List[Dict],
     tickers: Dict[str, str],
     output_path: str = "D:/faiz-radari/latest_deposit_table.png",
+    deposit_mode: str = "vadeli",
 ) -> str:
     """
-    500.000 TL 32 Gün Vadeli Mevduat Net Getiri Tablosu + Yeni Müşteri %0 Faiz Fırsatları görseli üretir.
+    İki ayrı profesyonel mevduat tablosu üretir:
+      - deposit_mode="vadeli": 32 Günlük Klasik Vadeli Mevduat (vadesizde boşta para kesintisi YOK)
+      - deposit_mode="gunluk": Günlük / Gecelik Kazandıran Mevduat (vadesizde tutulan alt limit ve stopaj
+        düşülmüş GERÇEK net kazanç ve efektif oran!)
     """
+    is_daily = deposit_mode == "gunluk" or (deposits and getattr(deposits[0], "deposit_mode", "vadeli") == "gunluk")
     width = 1280
-    row_height = 64
+    row_height = 68
     num_rows = len(deposits)
     zero_rows = len(zero_offers[:5])
-    height = 370 + (num_rows * row_height) + 90 + (zero_rows * 46) + 165
+    height = 376 + (num_rows * row_height) + 90 + (zero_rows * 44) + 170
 
     img = Image.new("RGB", (width, height), color=(11, 17, 32))
     draw = ImageDraw.Draw(img)
 
-    f_brand = _load_font(34, bold=True)
-    f_sub = _load_font(20, bold=False)
+    f_brand = _load_font(32, bold=True)
+    f_sub = _load_font(19, bold=False)
     f_ticker_lbl = _load_font(17, bold=True)
     f_ticker_val = _load_font(20, bold=True)
-    f_title = _load_font(25, bold=True)
-    f_th = _load_font(17, bold=True)
-    f_td = _load_font(20, bold=False)
-    f_td_bold = _load_font(21, bold=True)
-    f_badge = _load_font(13, bold=True)
-    f_diff = _load_font(18, bold=True)
+    f_title = _load_font(24, bold=True)
+    f_th = _load_font(16, bold=True)
+    f_td = _load_font(19, bold=False)
+    f_td_bold = _load_font(20, bold=True)
+    f_prod = _load_font(13, bold=False)
+    f_badge = _load_font(12, bold=True)
     f_disclaimer = _load_font(14, bold=False)
 
     # 1. Üst Başlık Barı
+    accent_bar = (56, 189, 248) if is_daily else (234, 179, 8)
     draw.rectangle([(0, 0), (width, 110)], fill=(15, 23, 42))
-    draw.rectangle([(0, 107), (width, 110)], fill=(234, 179, 8))
+    draw.rectangle([(0, 107), (width, 110)], fill=accent_bar)
 
-    draw.rounded_rectangle([(40, 24), (98, 82)], radius=14, fill=(234, 179, 8))
+    draw.rounded_rectangle([(40, 24), (98, 82)], radius=14, fill=accent_bar)
     draw.text((55, 30), "₺", font=_load_font(36, bold=True), fill=(11, 17, 32))
-    draw.text((115, 22), "FAİZ RADARI | VADELİ MEVDUAT & %0 FAİZ", font=f_brand, fill=(248, 250, 252))
-    draw.text((115, 62), "BANKALARIN NET MEVDUAT KAZANCI VE HOŞ GELDİN FIRSATLARI  •  t.me/faizradari", font=f_sub, fill=(148, 163, 184))
+    if is_daily:
+        draw.text((115, 22), "FAİZ RADARI | GÜNLÜK (GECELİK) FAİZ", font=f_brand, fill=(248, 250, 252))
+        draw.text((115, 62), "VADESİZ ALT LİMİT DÜŞÜLMÜŞ GERÇEK NET KAZANÇ  •  t.me/faizradari", font=f_sub, fill=(148, 163, 184))
+    else:
+        draw.text((115, 22), "FAİZ RADARI | 32 GÜNLÜK VADELİ MEVDUAT", font=f_brand, fill=(248, 250, 252))
+        draw.text((115, 62), "KLASİK VADELİ NET KAZANÇ VE HOŞ GELDİN FIRSATLARI  •  t.me/faizradari", font=f_sub, fill=(148, 163, 184))
 
-    now_str = datetime.now().strftime("%d.%m.%Y  |  %H:%M")
-    draw.rounded_rectangle([(width - 310, 32), (width - 40, 78)], radius=10, fill=(30, 41, 59))
-    draw.text((width - 290, 42), f"GÜNCEL: {now_str}", font=_load_font(18, bold=True), fill=(250, 204, 21))
+    now_str = datetime.now().strftime("%d.%m.%Y | %H:%M")
+    date_txt = f"GÜNCEL: {now_str}"
+    f_date = _load_font(17, bold=True)
+    d_bb = draw.textbbox((0, 0), date_txt, font=f_date)
+    d_w = d_bb[2] - d_bb[0]
+    pill_x1 = width - 40 - d_w - 36
+    draw.rounded_rectangle([(pill_x1, 32), (width - 40, 78)], radius=10, fill=(30, 41, 59))
+    draw.text((pill_x1 + 18, 44), date_txt, font=f_date, fill=(250, 204, 21))
 
     # 2. Piyasa Özeti
     draw.rounded_rectangle([(40, 128), (width - 40, 184)], radius=10, fill=(19, 28, 49), outline=(30, 41, 59), width=2)
@@ -255,28 +270,49 @@ def render_deposit_table_image(
     # 3. Tablo Başlığı
     principal_str = format_tl(deposits[0].principal) if deposits else "500.000 TL"
     days_val = deposits[0].days if deposits else 32
-    draw.text(
-        (40, 204),
-        f"{principal_str} ANAPARA — {days_val} GÜNLÜK VADELİ MEVDUAT NET FAİZ KAZANCI TABLOSU",
-        font=f_title,
-        fill=(255, 255, 255),
-    )
-    draw.text(
-        (40, 238),
-        "Yıllık brüt mevduat faiz oranları üzerinden %17,5 stopaj vergisi düşülerek net ele geçecek kazanç hesaplanmıştır.",
-        font=_load_font(17, bold=False),
-        fill=(148, 163, 184),
-    )
+    if is_daily:
+        draw.text(
+            (40, 204),
+            f"{principal_str} ANAPARA — GÜNLÜK (GECELİK) FAİZ {days_val} GÜNLÜK GERÇEK NET KAZANÇ",
+            font=f_title,
+            fill=(255, 255, 255),
+        )
+        draw.text(
+            (40, 238),
+            "Bankaların vadesiz hesapta boşta tuttuğu alt limit ve stopaj düşülerek 32 günde ELE GEÇECEK GERÇEK NET tutar sıralanmıştır.",
+            font=_load_font(16, bold=False),
+            fill=(125, 211, 252),
+        )
+    else:
+        draw.text(
+            (40, 204),
+            f"{principal_str} ANAPARA — {days_val} GÜNLÜK KLASİK VADELİ MEVDUAT NET KAZANÇ TABLOSU",
+            font=f_title,
+            fill=(255, 255, 255),
+        )
+        draw.text(
+            (40, 238),
+            "Vadesizde boşta para tutma şartı olmayan klasik vadeli hesaplarda stopaj düşülmüş net kazanç sıralamasıdır.",
+            font=_load_font(16, bold=False),
+            fill=(148, 163, 184),
+        )
 
     # 4. Sütunlar
     table_top = 276
     draw.rounded_rectangle([(40, table_top), (width - 40, table_top + 48)], radius=8, fill=(30, 41, 59))
-    col_x = {"bank": 65, "rate": 465, "gross": 640, "net": 845, "total": 1055}
-    draw.text((col_x["bank"], table_top + 13), "BANKA / MEVDUAT HESABI", font=f_th, fill=(203, 213, 225))
-    draw.text((col_x["rate"], table_top + 13), "YILLIK FAİZ", font=f_th, fill=(203, 213, 225))
-    draw.text((col_x["gross"], table_top + 13), "BRÜT GETİRİ", font=f_th, fill=(203, 213, 225))
-    draw.text((col_x["net"], table_top + 13), "NET KAZANÇ", font=f_th, fill=(52, 211, 153))
-    draw.text((col_x["total"], table_top + 13), "VADE SONU TOPLAM", font=f_th, fill=(250, 204, 21))
+    col_x = {"bank": 62, "rate": 465, "col3": 640, "net": 830, "total": 1030}
+    if is_daily:
+        draw.text((col_x["bank"], table_top + 14), "BANKA / GÜNLÜK HESAP", font=f_th, fill=(203, 213, 225))
+        draw.text((col_x["rate"], table_top + 14), "TABELA FAİZİ", font=f_th, fill=(203, 213, 225))
+        draw.text((col_x["col3"], table_top + 14), "EFEKTİF ORAN", font=f_th, fill=(125, 211, 252))
+        draw.text((col_x["net"], table_top + 14), "GERÇEK NET", font=f_th, fill=(52, 211, 153))
+        draw.text((col_x["total"], table_top + 14), f"{days_val} GÜN TOPLAM", font=f_th, fill=(250, 204, 21))
+    else:
+        draw.text((col_x["bank"], table_top + 14), "BANKA / VADELİ HESAP", font=f_th, fill=(203, 213, 225))
+        draw.text((col_x["rate"], table_top + 14), "YILLIK FAİZ", font=f_th, fill=(203, 213, 225))
+        draw.text((col_x["col3"], table_top + 14), "BRÜT GETİRİ", font=f_th, fill=(203, 213, 225))
+        draw.text((col_x["net"], table_top + 14), "NET KAZANÇ", font=f_th, fill=(52, 211, 153))
+        draw.text((col_x["total"], table_top + 14), "VADE SONU TOPLAM", font=f_th, fill=(250, 204, 21))
 
     y = table_top + 56
     for idx, dep in enumerate(deposits):
@@ -292,16 +328,26 @@ def render_deposit_table_image(
         )
 
         bank_col = (52, 211, 153) if is_best else (241, 245, 249)
-        draw.text((col_x["bank"], y + 15), f"{idx + 1}. {dep.bank_name}", font=f_td_bold if is_best else f_td, fill=bank_col)
+        pname = getattr(dep, "product_name", "") or ""
+        if pname:
+            draw.text((col_x["bank"], y + 9), f"{idx + 1}. {dep.bank_name}", font=f_td_bold if is_best else f_td, fill=bank_col)
+            draw.text((col_x["bank"] + 22, y + 36), pname[:34], font=f_prod, fill=(148, 163, 184))
+        else:
+            draw.text((col_x["bank"], y + 17), f"{idx + 1}. {dep.bank_name}", font=f_td_bold if is_best else f_td, fill=bank_col)
+
         if is_best:
             draw.rounded_rectangle([(355, y + 16), (448, y + 40)], radius=6, fill=(16, 185, 129))
-            draw.text((363, y + 19), "EN YÜKSEK", font=f_badge, fill=(6, 25, 20))
+            draw.text((363, y + 20), "EN YÜKSEK", font=f_badge, fill=(6, 25, 20))
 
-        rate_s = f"%{dep.annual_rate:.1f}".replace(".", ",")
-        draw.text((col_x["rate"], y + 15), rate_s, font=f_td_bold, fill=(250, 204, 21) if is_best else (226, 232, 240))
-        draw.text((col_x["gross"], y + 15), format_tl(dep.gross_return), font=f_td, fill=(148, 163, 184))
-        draw.text((col_x["net"], y + 15), f"+{format_tl(dep.net_return)}", font=f_td_bold, fill=(52, 211, 153))
-        draw.text((col_x["total"], y + 15), format_tl(dep.total_balance), font=f_td_bold, fill=(248, 250, 252))
+        rate_s = f"%{dep.annual_rate:.2f}".replace(".", ",")
+        draw.text((col_x["rate"], y + 17), rate_s, font=f_td_bold, fill=(250, 204, 21) if is_best else (226, 232, 240))
+        if is_daily:
+            eff_s = f"%{dep.effective_annual_rate:.1f}".replace(".", ",")
+            draw.text((col_x["col3"], y + 17), eff_s, font=f_td_bold, fill=(125, 211, 252))
+        else:
+            draw.text((col_x["col3"], y + 17), format_tl(dep.gross_return), font=f_td, fill=(148, 163, 184))
+        draw.text((col_x["net"], y + 17), f"+{format_tl(dep.net_return)}", font=f_td_bold, fill=(52, 211, 153))
+        draw.text((col_x["total"], y + 17), format_tl(dep.total_balance), font=f_td_bold, fill=(248, 250, 252))
         y += row_height
 
     # 5. Yeni Müşterilere Özel %0 Faizli Nakit Kutusu
@@ -323,10 +369,14 @@ def render_deposit_table_image(
     y += box_h + 18
 
     # 6. Yasal Uyarı
-    disclaimer_line1 = (
-        "YASAL UYARI (SORUMLULUK REDDİ): Mevduat faiz oranları ve %0 faizli kampanya limitleri bankaların hoş geldin / yeni müşteri "
-        "koşullarına göre değişiklik gösterebilir."
-    )
+    if is_daily:
+        disclaimer_line1 = (
+            "NOT: Günlük (gecelik) hesaplarda bankaların vadesizde boşta tuttuğu alt limit tutarları düşülerek gerçek net kazanç hesaplanmıştır."
+        )
+    else:
+        disclaimer_line1 = (
+            "YASAL UYARI (SORUMLULUK REDDİ): Klasik vadeli mevduat oranları bankaların yeni müşteri / e-mevduat koşullarına göre değişebilir."
+        )
     disclaimer_line2 = (
         "Tablodaki veriler açık kaynaklardan derlenmiş olup bilgilendirme amaçlıdır, yatırım veya finansal tavsiye değildir.  •  @faizradari"
     )

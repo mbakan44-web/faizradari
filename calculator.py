@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Optional
 
 
 @dataclass
@@ -59,18 +60,33 @@ class LoanOffer:
 @dataclass
 class DepositOffer:
     bank_name: str
-    annual_rate: float   # Yıllık mevduat faiz oranı (ör. 52.0)
+    annual_rate: float   # Yıllık brüt tabela faiz oranı (ör. 38.75 veya 45.0)
     principal: float     # Anapara (TL)
     days: int = 32       # Vade gün sayısı
     withholding_tax: float = 0.175  # %17,5 Stopaj oranı (6 aya kadar vadeli TL mevduat - güncel)
-
-    @property
-    def gross_return(self) -> float:
-        return self.principal * (self.annual_rate / 100.0) * (self.days / 365.0)
+    product_name: str = ""          # ör. "E-Mevduat", "Kiraz Hesap", "Oksijen Hesap"
+    deposit_mode: str = "vadeli"    # "vadeli" (32 Gün Klasik) veya "gunluk" (Günlük/Gecelik Alt Limitli)
+    actual_net_return: Optional[float] = None  # Vadesiz alt limit ve stopaj düşülmüş GERÇEK net kazanç
 
     @property
     def net_return(self) -> float:
-        return self.gross_return * (1.0 - self.withholding_tax)
+        if self.actual_net_return is not None:
+            return float(self.actual_net_return)
+        return self.principal * (self.annual_rate / 100.0) * (self.days / 365.0) * (1.0 - self.withholding_tax)
+
+    @property
+    def gross_return(self) -> float:
+        if self.actual_net_return is not None and (1.0 - self.withholding_tax) > 0:
+            return float(self.actual_net_return) / (1.0 - self.withholding_tax)
+        return self.principal * (self.annual_rate / 100.0) * (self.days / 365.0)
+
+    @property
+    def effective_annual_rate(self) -> float:
+        """Vadesiz alt limit ve gerçek net getiriye göre yıllık eşdeğer efektif brüt faiz oranı (%)."""
+        if self.principal <= 0 or self.days <= 0 or (1.0 - self.withholding_tax) <= 0:
+            return self.annual_rate
+        implied_gross = self.net_return / (1.0 - self.withholding_tax)
+        return (implied_gross / (self.principal * (self.days / 365.0))) * 100.0
 
     @property
     def total_balance(self) -> float:
