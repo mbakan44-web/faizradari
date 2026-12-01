@@ -224,14 +224,128 @@ def send_vertical_story_to_admin(square_img_path: str, title: str = "GÜNÜN Fİ
         print(f"[UYARI] Dikey hikaye yöneticiye iletilemedi: {e}")
 
 
+def sanitize_tiktok_caption(text: str) -> str:
+    """
+    TikTok Topluluk Kuralları (Finansal Hizmetler, Dolandırıcılık & Dış Yönlendirme Koruması):
+    1. Tüm dış URL'leri, domain uzantılarını ve platform dışı yönlendirme (Telegram/WhatsApp/link) ifadelerini temizler.
+    2. Zorla satın alma, finansal yönlendirme veya abartılı vaat çağrıştıran tetikleyici ifadeleri engeller.
+    3. Her paylaşımın sonunda şeffaf 'Reklam, iş birliği veya yatırım tavsiyesi değildir' beyanını garanti eder.
+    """
+    import re
+    t = str(text or "")
+    # 1. URL ve domain temizliği (TikTok dış link / phishing filtresini tetiklememesi için)
+    t = re.sub(r"https?://\S+", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\b(?:t\.me|wa\.me|bit\.ly|tinyurl\.com)/\S*", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\b[a-zA-Z0-9-]+\.(?:com|org|net|me|io|co|tr)\b", "", t, flags=re.IGNORECASE)
+    # 2. Platform dışı yönlendirme ve promosyon/vaat tetikleyicilerini kaldır
+    forbidden_pats = [
+        r"(?i)telegram\S*",
+        r"(?i)whatsapp\S*",
+        r"(?i)link\s+bio\S*",
+        r"(?i)bio'?daki\s+link\S*",
+        r"(?i)hemen\s+başvur\S*",
+        r"(?i)tıkla\s+başvur\S*",
+        r"(?i)garanti\s+kazanç\S*",
+        r"(?i)bedava\s+para\S*",
+        r"(?i)kolay\s+para\S*",
+        r"(?i)#(?:parakazanma|bedavakredi|kolaypara|hizlikredi|tavsiyedir)\b",
+    ]
+    for pat in forbidden_pats:
+        t = re.sub(pat, "", t)
+    t = re.sub(r"[ \t]{2,}", " ", t)
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+
+    # 3. Zorunlu şeffaf bilgilendirme beyanı
+    disclaimer = "📌 Kamuya açık banka verilerinin derlenmesidir. Reklam, iş birliği veya yatırım tavsiyesi değildir."
+    if "yatırım tavsiyesi değildir" not in t.lower():
+        t = f"{t}\n\n{disclaimer}" if t else disclaimer
+
+    return t[:2150].strip()
+
+
+def build_tiktok_safe_caption(topic: str) -> str:
+    """
+    TikTok Topluluk Kuralları ve #FinTok Finansal Okuryazarlık standartlarına %100 uyumlu,
+    tamamen tarafsız, banka yönlendirmesi ve dış link içermeyen bilgilendirici açıklama üretir.
+    """
+    disclaimer = "📌 Kamuya açık banka verilerinin derlenmesidir. Reklam, iş birliği veya yatırım tavsiyesi değildir."
+    templates = {
+        "ihtiyac": (
+            "İhtiyaç kredisi oranlarında bankalar arasındaki güncel maliyet farklarına tarafsız bir piyasa özeti.\n\n"
+            "Kredi maliyetlerini değerlendirirken faiz oranının yanında vergi ve masraf kalemlerini birlikte incelemek önemlidir.\n\n"
+            f"{disclaimer}\n\n"
+            "#finansalokuryazarlik #ekonomi #kredi #bilgilendirme"
+        ),
+        "tasit": (
+            "Taşıt kredisi oranları ve aylık taksit tablolarına güncel ve objektif bir bakış.\n\n"
+            "Finansman seçeneklerini incelerken toplam geri ödeme maliyetlerini karşılaştırmak faydalı olur.\n\n"
+            f"{disclaimer}\n\n"
+            "#finansalokuryazarlik #ekonomi #otomobil #bilgilendirme"
+        ),
+        "konut": (
+            "Konut kredisi faiz oranları ve uzun vadeli toplam geri ödeme tablolarına güncel piyasa özeti.\n\n"
+            "Banka oranları ve piyasa koşulları dönemsel olarak güncellenmektedir.\n\n"
+            f"{disclaimer}\n\n"
+            "#finansalokuryazarlik #ekonomi #emlak #bilgilendirme"
+        ),
+        "mevduat": (
+            "32 günlük klasik vadeli mevduat oranlarına güncel ve tarafsız bir piyasa özeti.\n\n"
+            "Bankaların kamuya açık mevduat verileri dönemsel olarak değişiklik gösterebilmektedir.\n\n"
+            f"{disclaimer}\n\n"
+            "#finansalokuryazarlik #ekonomi #mevduat #bilgilendirme"
+        ),
+        "gunluk_mevduat": (
+            "Günlük (gecelik) mevduat hesaplarında tabela oranı ile vadesiz alt limit sonrası oluşan efektif getiri farkını inceliyoruz.\n\n"
+            "Finansal okuryazarlık ve güncel piyasa verilerini takip etmek için kaydedebilirsiniz.\n\n"
+            f"{disclaimer}\n\n"
+            "#finansalokuryazarlik #ekonomi #finans #bilgilendirme"
+        ),
+        "makas": (
+            "Bankaların güncel döviz ve gram altın alış-satış makas aralıklarına objektif bir piyasa özeti.\n\n"
+            "Piyasa saatlerine ve likiditeye göre makas aralıkları anlık olarak değişiklik gösterebilir.\n\n"
+            f"{disclaimer}\n\n"
+            "#finansalokuryazarlik #ekonomi #altin #bilgilendirme"
+        ),
+        "analiz": (
+            "Güncel piyasa verileriyle hazırlanan finansal okuryazarlık ve maliyet incelemesi.\n\n"
+            "Siz bu verileri nasıl değerlendiriyorsunuz?\n\n"
+            f"{disclaimer}\n\n"
+            "#finansalokuryazarlik #ekonomi #finans #bilgilendirme"
+        ),
+        "bulten": (
+            "Günün öne çıkan ekonomi ve piyasa göstergelerinin tarafsız özeti.\n\n"
+            f"{disclaimer}\n\n"
+            "#ekonomi #finans #finansalokuryazarlik #bilgilendirme"
+        ),
+        "haber": (
+            "Gündemdeki ekonomi gelişmelerinin kamuya açık verilerle kısa özeti.\n\n"
+            "📌 Kamuya açık verilerden derlenmiştir. Reklam, iş birliği veya yatırım tavsiyesi değildir.\n\n"
+            "#ekonomi #finans #gundem #bilgilendirme"
+        ),
+        "yaris": (
+            "Son 30 günde farklı tasarruf araçlarının gerçekleşmiş performansını geçmiş verilerle karşılaştırdık.\n\n"
+            "Geçmiş dönem verileri gelecek performans için garanti oluşturmaz.\n\n"
+            "📌 Kamuya açık piyasa verilerinden derlenmiştir. Reklam, iş birliği veya yatırım tavsiyesi değildir.\n\n"
+            "#finansalokuryazarlik #ekonomi #tasarruf #bilgilendirme"
+        ),
+        "duello": (
+            "İki bankanın kamuya açık güncel kredi, mevduat ve makas verilerini tarafsız olarak yan yana inceledik.\n\n"
+            f"{disclaimer}\n\n"
+            "#finansalokuryazarlik #ekonomi #finans #bilgilendirme"
+        ),
+    }
+    return sanitize_tiktok_caption(templates.get(topic, templates["analiz"]))
+
+
 def post_to_buffer_tiktok(media_url: str, caption: str, is_video: bool = False) -> bool:
     """
-    Buffer GraphQL API üzerinden TikTok (@faizradari) hesabına anında otomatik paylaşım yapar.
-    is_video=True olduğunda müzikli MP4 video olarak iletir, aksi halde dikey görsel olarak paylaşır.
+    Buffer GraphQL API üzerinden TikTok (@faizradari) hesabına Topluluk Kurallarına %100 uyumlu
+    (dış linksiz, promosyon/yönlendirme içermeyen, yasal beyanlı) otomatik paylaşım yapar.
     """
     if not (BUFFER_API_KEY and BUFFER_TIKTOK_CHANNEL_ID and media_url):
         return False
     try:
+        safe_caption = sanitize_tiktok_caption(caption)
         mutation = """
         mutation CreatePost($input: CreatePostInput!) {
           createPost(input: $input) {
@@ -251,7 +365,7 @@ def post_to_buffer_tiktok(media_url: str, caption: str, is_video: bool = False) 
         variables = {
             "input": {
                 "channelId": BUFFER_TIKTOK_CHANNEL_ID,
-                "text": caption,
+                "text": safe_caption,
                 "schedulingType": "automatic",
                 "mode": "shareNow",
                 "needsApproval": False,
@@ -385,10 +499,17 @@ def build_social_hook_caption(topic: str, custom_summary: str = "") -> tuple[str
             ""
         ),
         "mevduat": (
-            "Vadeli mevduatta bankaların güncel oranları ve %17,5 stopaj sonrası 32 günlük net kazançlar belli oldu.\n\n"
+            "32 günlük klasik vadeli mevduatta bankaların güncel oranları ve stopaj sonrası net kazançlar belli oldu.\n\n"
             "Paranızı değerlendirmeden önce bu listeyi kaydedin.\n\n"
             "Siz birikiminizi mevduatta mı, altında mı yoksa dövizde mi tutuyorsunuz? 👇\n\n"
             "#mevduat #faiz #birikim #yatirim #finans",
+            ""
+        ),
+        "gunluk_mevduat": (
+            "Günlük (gecelik) faizde tabela oranına değil, vadesizde boşta kalan tutar düşüldükten sonraki gerçek net kazanca bakın.\n\n"
+            "Karar vermeden önce bu tabloyu kaydedin.\n\n"
+            "Siz günlük esnek faizi mi, yoksa klasik 32 günlük vadeli mevduatı mı tercih ediyorsunuz? 👇\n\n"
+            "#mevduat #gunlukfaiz #birikim #finans #ekonomi",
             ""
         ),
         "makas": (
@@ -570,12 +691,13 @@ def dispatch_to_buffer_omnichannel(
         custom_cap = reel_data.get("caption", "") if reel_data else ""
         caption, _ = build_social_hook_caption(topic, custom_summary=custom_cap)
 
-        # TikTok güvenlik kilidi (ihtar koruması)
-        enable_tiktok = os.getenv("ENABLE_TIKTOK_POSTING", "false").lower() == "true"
+        # TikTok: Topluluk Kurallarına %100 uyumlu (dış linksiz, tarafsız, yasal beyanlı) otomatik paylaşım
+        enable_tiktok = os.getenv("ENABLE_TIKTOK_POSTING", "true").lower() == "true"
         if enable_tiktok:
-            post_to_buffer_tiktok(public_video_url, caption, is_video=True)
+            tiktok_caption = build_tiktok_safe_caption(topic)
+            post_to_buffer_tiktok(public_video_url, tiktok_caption, is_video=True)
         else:
-            print("[GÜVENLİK KİLİDİ] TikTok otomatik gönderimi hesap güvenliği için kapalı.")
+            print("[GÜVENLİK KİLİDİ] TikTok otomatik gönderimi ortam değişkeniyle kapatılmış.")
 
         # Instagram: Türkçe sesli + animasyonlu Reels olarak paylaş
         post_to_buffer_instagram(public_video_url, caption, is_video=True)
@@ -2837,8 +2959,8 @@ def send_bank_vs_report(
         time.sleep(2)
         pub_url = f"https://raw.githubusercontent.com/mbakan44-web/faizradari/{ref}/latest_story_video.mp4?v={int(time.time())}"
         ig_cap = f"{b1} vs {b2}: 4 Kategoride Kafa Kafaya Düello! 🆚\n\nMaç Skoru: {s1} - {s2}\n\n{question} 👇\n\n#banka #faiz #kredi #mevduat #finans"
-        if os.getenv("ENABLE_TIKTOK_POSTING", "false").lower() == "true":
-            post_to_buffer_tiktok(pub_url, ig_cap, is_video=True)
+        if os.getenv("ENABLE_TIKTOK_POSTING", "true").lower() == "true":
+            post_to_buffer_tiktok(pub_url, build_tiktok_safe_caption("duello"), is_video=True)
         post_to_buffer_instagram(pub_url, ig_cap, is_video=True)
     except Exception as ie:
         print(f"[UYARI] Düello videosu Instagram gönderim hatası: {ie}")
