@@ -8,7 +8,8 @@
     "Selçuk Üniversitesi 2 Sözleşmeli Bilişim Personeli Alacak!",
     "Selçuk Üniversitesi 2 Sözleşmeli Bilişim Personeli Alacak!",
     "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı Sözleşmeli Destek Personeli Alım İlanı",
-    "Tarım ve Orman Bakanlığı Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı"
+    "Tarım ve Orman Bakanlığı Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı",
+    "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -69,9 +70,12 @@
       "spotlight_4",
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-01": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-11-30 16:29",
+  "updated_at": "2026-12-01 08:30",
   "daily_posts": {
     "2026-11-30": {
       "spotlights": [
@@ -90,6 +94,12 @@
           "Manisa Celal Bayar Üniversitesi Rektörlüğü Akademik Personel Alım İlanı"
         ]
       }
+    },
+    "2026-12-01": {
+      "spotlights": [
+        "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı"
+      ],
+      "last_update": "2026-12-01 11:30:47"
     }
   }
 }
