@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 16:29",
+  "updated_at": "2026-12-01 06:29",
   "ihtiyac_kredisi": {
     "Odeabank": 3.15,
     "Ziraat Bankası": 3.69,
@@ -7,7 +7,7 @@
     "ING": 2.99,
     "CEPTETEB": 3.39,
     "Türkiye İş Bankası": 3.88,
-    "ON Dijital": 2.89,
+    "ON Dijital": 3.19,
     "Enpara": 2.89,
     "Anadolubank": 3.09,
     "Garanti BBVA": 3.89,
@@ -109,8 +109,8 @@
     "Albaraka Türk": 3.27,
     "Vakıf Katılım": 3.19
   },
-  "last_dispatched_slot": "2026-11-30_19_mevduat",
-  "last_dispatched_at": "2026-11-30 19:29:24",
+  "last_dispatched_slot": "2026-12-01_09_bulten",
+  "last_dispatched_at": "2026-12-01 09:29:28",
   "last_makas_date": "2026-11-29",
   "last_published_fingerprints": {
     "ihtiyac": {
@@ -315,6 +315,11 @@
           0.15
         ]
       ]
+    },
+    "bulten": {
+      "date": "2026-12-01",
+      "time": "09:29:28",
+      "fingerprint": "bulten_standard"
     }
   },
   "last_alerted_rates": {
@@ -328,14 +333,6 @@
     }
   },
   "daily_dispatched": {
-    "2026-11-23": [
-      "bulten",
-      "ihtiyac",
-      "analiz",
-      "konut_tasit",
-      "makas",
-      "mevduat"
-    ],
     "2026-11-24": [
       "bulten",
       "ihtiyac",
@@ -399,6 +396,9 @@
       "tasit",
       "makas",
       "mevduat"
+    ],
+    "2026-12-01": [
+      "bulten"
     ]
   },
   "daily_instagram_posts": {
