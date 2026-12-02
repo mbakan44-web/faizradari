@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 06:29",
+  "updated_at": "2026-12-02 08:42",
   "ihtiyac_kredisi": {
     "Odeabank": 3.15,
     "Ziraat Bankası": 3.69,
@@ -400,10 +400,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-11-24": [
-      "haber",
-      "ihtiyac"
-    ],
     "2026-11-25": [
       "haber",
       "analiz"
@@ -431,6 +427,9 @@
     "2026-12-01": [
       "haber",
       "ihtiyac"
+    ],
+    "2026-12-02": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -498,6 +497,11 @@
       "date": "2026-12-01",
       "headline": "BOJ yetkilileri Aralık ayında faiz artışı olasılığını yüksek görüyor",
       "category": "MERKEZ BANKASI & FAİZ"
+    },
+    {
+      "date": "2026-12-02",
+      "headline": "Asgari ücrette ilk toplantı tarihi belli oldu",
+      "category": "MAAŞ, VERGİ & EKONOMİ"
     }
   ]
 }
