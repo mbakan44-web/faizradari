@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 06:59",
+  "updated_at": "2026-12-03 08:30",
   "ihtiyac_kredisi": {
     "Odeabank": 3.15,
     "Ziraat Bankası": 3.69,
@@ -397,10 +397,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-11-25": [
-      "haber",
-      "analiz"
-    ],
     "2026-11-26": [
       "haber",
       "ihtiyac"
@@ -428,6 +424,9 @@
     "2026-12-02": [
       "haber",
       "analiz"
+    ],
+    "2026-12-03": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -500,6 +499,11 @@
       "date": "2026-12-02",
       "headline": "Asgari ücrette ilk toplantı tarihi belli oldu",
       "category": "MAAŞ, VERGİ & EKONOMİ"
+    },
+    {
+      "date": "2026-12-03",
+      "headline": "Kasım'da aylık enflasyon yüzde 1,11 oldu",
+      "category": "ENFLASYON & TÜİK VERİSİ"
     }
   ]
 }
