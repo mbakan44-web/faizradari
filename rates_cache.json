@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 06:53",
+  "updated_at": "2026-12-04 08:29",
   "ihtiyac_kredisi": {
     "Odeabank": 3.15,
     "Ziraat Bankası": 3.69,
@@ -394,10 +394,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-11-26": [
-      "haber",
-      "ihtiyac"
-    ],
     "2026-11-27": [
       "haber",
       "ihtiyac"
@@ -425,6 +421,9 @@
     "2026-12-03": [
       "haber",
       "analiz"
+    ],
+    "2026-12-04": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -502,6 +501,11 @@
       "date": "2026-12-03",
       "headline": "Kasım'da aylık enflasyon yüzde 1,11 oldu",
       "category": "ENFLASYON & TÜİK VERİSİ"
+    },
+    {
+      "date": "2026-12-04",
+      "headline": "Morgan Stanley TCMB faiz indirim beklentisini öteledi",
+      "category": "MERKEZ BANKASI & FAİZ"
     }
   ]
 }
