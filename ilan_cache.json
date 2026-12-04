@@ -14,7 +14,8 @@
     "TÜRASAŞ Genel Müdürlüğünden Daimi İşçi Alım İlanı",
     "Sağlık Bilimleri Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı",
     "Et ve Süt Kurumu Genel Müdürlüğünden Engelli Personel Alım İlanı",
-    "İstanbul Bilgi Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı"
+    "İstanbul Bilgi Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
+    "Sağlık Bakanlığı Teftiş Kurulu Başkanlığı Müfettiş Yardımcılığı Giriş Sınavı İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -87,9 +88,12 @@
     "2026-12-03": [
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-04": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-03 16:29",
+  "updated_at": "2026-12-04 08:30",
   "daily_posts": {
     "2026-11-30": {
       "spotlights": [
@@ -162,6 +166,12 @@
           "Et ve Süt Kurumu Genel Müdürlüğünden Engelli Personel Alım İlanı"
         ]
       }
+    },
+    "2026-12-04": {
+      "spotlights": [
+        "Sağlık Bakanlığı Teftiş Kurulu Başkanlığı Müfettiş Yardımcılığı Giriş Sınavı İlanı"
+      ],
+      "last_update": "2026-12-04 11:30:24"
     }
   }
 }
