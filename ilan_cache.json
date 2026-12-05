@@ -16,7 +16,8 @@
     "Et ve Süt Kurumu Genel Müdürlüğünden Engelli Personel Alım İlanı",
     "İstanbul Bilgi Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
     "Sağlık Bakanlığı Teftiş Kurulu Başkanlığı Müfettiş Yardımcılığı Giriş Sınavı İlanı",
-    "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı"
+    "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı",
+    "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -93,9 +94,12 @@
     "2026-12-04": [
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-05": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-04 16:30",
+  "updated_at": "2026-12-05 08:30",
   "daily_posts": {
     "2026-11-30": {
       "spotlights": [
@@ -186,6 +190,12 @@
           "Sağlık Bilimleri Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı"
         ]
       }
+    },
+    "2026-12-05": {
+      "spotlights": [
+        "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)"
+      ],
+      "last_update": "2026-12-05 11:30:37"
     }
   }
 }
