@@ -97,10 +97,11 @@
       "daily_table"
     ],
     "2026-12-05": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-05 10:30",
+  "updated_at": "2026-12-05 16:29",
   "daily_posts": {
     "2026-11-30": {
       "spotlights": [
@@ -197,7 +198,18 @@
         "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
         "Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı"
       ],
-      "last_update": "2026-12-05 13:30:04"
+      "last_update": "2026-12-05 19:29:30",
+      "daily_table": {
+        "time": "19:29:30",
+        "fingerprint": [
+          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı",
+          "Başyayla Belediye Başkanlığı Memur Alım İlanı",
+          "Et ve Süt Kurumu Genel Müdürlüğünden Sürekli İşçi Alım İlanı",
+          "Bandırma Onyedi Eylül Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
+          "Sağlık Bilimleri Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı"
+        ]
+      }
     }
   }
 }
