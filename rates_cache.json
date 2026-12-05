@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 06:29",
+  "updated_at": "2026-12-05 08:30",
   "ihtiyac_kredisi": {
     "Odeabank": 3.15,
     "Ziraat Bankası": 3.69,
@@ -391,10 +391,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-11-27": [
-      "haber",
-      "ihtiyac"
-    ],
     "2026-11-28": [
       "haber",
       "analiz"
@@ -422,6 +418,9 @@
     "2026-12-04": [
       "haber",
       "analiz"
+    ],
+    "2026-12-05": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -503,6 +502,11 @@
     {
       "date": "2026-12-04",
       "headline": "Morgan Stanley TCMB faiz indirim beklentisini öteledi",
+      "category": "MERKEZ BANKASI & FAİZ"
+    },
+    {
+      "date": "2026-12-05",
+      "headline": "Ekonomistlerden yıl sonu faiz tahmini",
       "category": "MERKEZ BANKASI & FAİZ"
     }
   ]
