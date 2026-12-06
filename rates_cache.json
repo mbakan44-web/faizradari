@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 08:30",
+  "updated_at": "2026-12-06 10:29",
   "ihtiyac_kredisi": {
     "Odeabank": 3.15,
     "Ziraat Bankası": 3.69,
@@ -109,8 +109,8 @@
     "Albaraka Türk": 3.27,
     "Vakıf Katılım": 3.19
   },
-  "last_dispatched_slot": "2026-12-06_09_bulten",
-  "last_dispatched_at": "2026-12-06 09:29:30",
+  "last_dispatched_slot": "2026-12-06_13_analiz",
+  "last_dispatched_at": "2026-12-06 13:29:14",
   "last_makas_date": "2026-11-29",
   "last_published_fingerprints": {
     "ihtiyac": {
@@ -384,7 +384,8 @@
       "makas"
     ],
     "2026-12-06": [
-      "bulten"
+      "bulten",
+      "analiz"
     ]
   },
   "daily_instagram_posts": {
@@ -417,7 +418,8 @@
       "analiz"
     ],
     "2026-12-06": [
-      "haber"
+      "haber",
+      "analiz"
     ]
   },
   "dispatched_news_history": [
