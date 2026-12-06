@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 12:29",
+  "updated_at": "2026-12-06 14:29",
   "ihtiyac_kredisi": {
     "Odeabank": 3.15,
     "Ziraat Bankası": 3.69,
@@ -109,8 +109,8 @@
     "Albaraka Türk": 3.27,
     "Vakıf Katılım": 3.19
   },
-  "last_dispatched_slot": "2026-12-06_15_yatirim_yarisi",
-  "last_dispatched_at": "2026-12-06 15:29:19",
+  "last_dispatched_slot": "2026-12-06_17_makas",
+  "last_dispatched_at": "2026-12-06 17:29:22",
   "last_makas_date": "2026-11-29",
   "last_published_fingerprints": {
     "ihtiyac": {
@@ -271,16 +271,16 @@
       "fingerprint": "analiz_6"
     },
     "makas": {
-      "date": "2026-12-05",
-      "time": "17:29:26",
+      "date": "2026-12-06",
+      "time": "17:29:22",
       "fingerprint": [
         [
           "GOLD_Dünya Katılım",
-          77.61
+          93.06
         ],
         [
           "GOLD_Papara",
-          103.9
+          104.07
         ],
         [
           "GOLD_Vakıf Katılım",
@@ -288,7 +288,7 @@
         ],
         [
           "GOLD_Hepsipay",
-          116.38
+          116.55
         ],
         [
           "GOLD_Misyon Bank",
@@ -386,7 +386,8 @@
     "2026-12-06": [
       "bulten",
       "analiz",
-      "yatirim_yarisi"
+      "yatirim_yarisi",
+      "makas"
     ]
   },
   "daily_instagram_posts": {
