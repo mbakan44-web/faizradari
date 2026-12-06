@@ -110,7 +110,7 @@
     "Vakıf Katılım": 3.19
   },
   "last_dispatched_slot": "2026-12-06_13_analiz",
-  "last_dispatched_at": "2026-12-06 13:29:14",
+  "last_dispatched_at": "2026-12-06 13:29:47",
   "last_makas_date": "2026-11-29",
   "last_published_fingerprints": {
     "ihtiyac": {
@@ -266,9 +266,9 @@
       ]
     },
     "analiz": {
-      "date": "2026-12-05",
-      "time": "13:29:52",
-      "fingerprint": "analiz_5"
+      "date": "2026-12-06",
+      "time": "13:29:47",
+      "fingerprint": "analiz_6"
     },
     "makas": {
       "date": "2026-12-05",
