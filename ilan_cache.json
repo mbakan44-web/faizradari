@@ -103,10 +103,11 @@
       "daily_table"
     ],
     "2026-12-06": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-06 12:29",
+  "updated_at": "2026-12-06 16:29",
   "daily_posts": {
     "2026-11-30": {
       "spotlights": [
@@ -221,7 +222,18 @@
         "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM - 14 ADET",
         "DİCLE KALKINMA AJANSI - 4 UZMAN PERSONEL ALIM İLANI"
       ],
-      "last_update": "2026-12-06 15:29:51"
+      "last_update": "2026-12-06 19:29:24",
+      "daily_table": {
+        "time": "19:29:24",
+        "fingerprint": [
+          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı",
+          "Başyayla Belediye Başkanlığı Memur Alım İlanı",
+          "Et ve Süt Kurumu Genel Müdürlüğünden Sürekli İşçi Alım İlanı",
+          "Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı",
+          "Mersin Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
+        ]
+      }
     }
   }
 }
