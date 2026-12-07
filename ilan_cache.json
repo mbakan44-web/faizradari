@@ -107,10 +107,11 @@
       "daily_table"
     ],
     "2026-12-07": [
-      "fallback_guide"
+      "fallback_guide",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-07 10:30",
+  "updated_at": "2026-12-07 16:30",
   "daily_posts": {
     "2026-11-30": {
       "spotlights": [
@@ -242,7 +243,18 @@
       "fallback_guide": {
         "time": "13:30:51"
       },
-      "last_update": "2026-12-07 13:30:51"
+      "last_update": "2026-12-07 19:30:24",
+      "daily_table": {
+        "time": "19:30:24",
+        "fingerprint": [
+          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı",
+          "Kırşehir İli Mucur Belediye Başkanlığından Memur Alım İlanı",
+          "Gerede Belediye Başkanlığı Zabıta Memuru Alım İlanı",
+          "Et ve Süt Kurumu Genel Müdürlüğünden Sürekli İşçi Alım İlanı",
+          "Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı"
+        ]
+      }
     }
   }
 }
