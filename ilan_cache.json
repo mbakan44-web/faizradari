@@ -105,9 +105,12 @@
     "2026-12-06": [
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-07": [
+      "fallback_guide"
     ]
   },
-  "updated_at": "2026-12-06 16:29",
+  "updated_at": "2026-12-07 10:30",
   "daily_posts": {
     "2026-11-30": {
       "spotlights": [
@@ -234,6 +237,12 @@
           "Mersin Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
         ]
       }
+    },
+    "2026-12-07": {
+      "fallback_guide": {
+        "time": "13:30:51"
+      },
+      "last_update": "2026-12-07 13:30:51"
     }
   }
 }
