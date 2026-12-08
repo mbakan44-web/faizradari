@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 10:29",
+  "updated_at": "2026-12-08 10:30",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -110,7 +110,7 @@
     "Vakıf Katılım": 3.19
   },
   "last_dispatched_slot": "2026-12-08_13_analiz",
-  "last_dispatched_at": "2026-12-08 13:29:24",
+  "last_dispatched_at": "2026-12-08 13:30:05",
   "last_makas_date": "2026-11-29",
   "last_published_fingerprints": {
     "ihtiyac": {
@@ -266,9 +266,9 @@
       ]
     },
     "analiz": {
-      "date": "2026-12-07",
-      "time": "13:30:31",
-      "fingerprint": "analiz_0"
+      "date": "2026-12-08",
+      "time": "13:30:05",
+      "fingerprint": "analiz_1"
     },
     "makas": {
       "date": "2026-12-07",

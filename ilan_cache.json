@@ -20,7 +20,8 @@
     "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
     "Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı",
     "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM - 14 ADET",
-    "DİCLE KALKINMA AJANSI - 4 UZMAN PERSONEL ALIM İLANI"
+    "DİCLE KALKINMA AJANSI - 4 UZMAN PERSONEL ALIM İLANI",
+    "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -109,28 +110,13 @@
     "2026-12-07": [
       "fallback_guide",
       "daily_table"
+    ],
+    "2026-12-08": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-07 16:30",
+  "updated_at": "2026-12-08 10:30",
   "daily_posts": {
-    "2026-11-30": {
-      "spotlights": [
-        "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı Sözleşmeli Destek Personeli Alım İlanı",
-        "Tarım ve Orman Bakanlığı Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı"
-      ],
-      "last_update": "2026-11-30 19:29:35",
-      "daily_table": {
-        "time": "19:29:35",
-        "fingerprint": [
-          "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı Sözleşmeli Destek Personeli Alım İlanı",
-          "Tarım ve Orman Bakanlığı Türkiye Su Enstitüsü Başkanlığı Sözleşmeli Personel Alım İlanı",
-          "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
-          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Bilişim Personeli Alım İlanı",
-          "Başyayla Belediye Başkanlığı Memur Alım İlanı",
-          "Manisa Celal Bayar Üniversitesi Rektörlüğü Akademik Personel Alım İlanı"
-        ]
-      }
-    },
     "2026-12-01": {
       "spotlights": [
         "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
@@ -255,6 +241,12 @@
           "Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı"
         ]
       }
+    },
+    "2026-12-08": {
+      "spotlights": [
+        "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı"
+      ],
+      "last_update": "2026-12-08 13:30:13"
     }
   }
 }
