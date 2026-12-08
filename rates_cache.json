@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 08:30",
+  "updated_at": "2026-12-08 10:29",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -13,7 +13,7 @@
     "Garanti BBVA": 3.89,
     "Akbank": 3.49,
     "getirfinans": 2.89,
-    "N Kolay": 3.99,
+    "N Kolay": 3.39,
     "Kuveyt Türk": 3.18,
     "Alternatif Bank": 2.99,
     "Yapı Kredi": 4.29,
@@ -109,8 +109,8 @@
     "Albaraka Türk": 3.27,
     "Vakıf Katılım": 3.19
   },
-  "last_dispatched_slot": "2026-12-08_09_bulten",
-  "last_dispatched_at": "2026-12-08 09:29:24",
+  "last_dispatched_slot": "2026-12-08_13_analiz",
+  "last_dispatched_at": "2026-12-08 13:29:24",
   "last_makas_date": "2026-11-29",
   "last_published_fingerprints": {
     "ihtiyac": {
@@ -335,6 +335,10 @@
     "Enpara_ihtiyac": {
       "rate": 2.79,
       "date": "2026-11-23"
+    },
+    "N Kolay_ihtiyac": {
+      "rate": 3.39,
+      "date": "2026-12-08"
     }
   },
   "daily_dispatched": {
@@ -383,7 +387,8 @@
       "makas"
     ],
     "2026-12-08": [
-      "bulten"
+      "bulten",
+      "analiz"
     ]
   },
   "daily_instagram_posts": {
@@ -416,7 +421,8 @@
       "analiz"
     ],
     "2026-12-08": [
-      "haber"
+      "haber",
+      "analiz"
     ]
   },
   "dispatched_news_history": [
