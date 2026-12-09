@@ -114,28 +114,13 @@
     ],
     "2026-12-08": [
       "spotlight"
+    ],
+    "2026-12-09": [
+      "fallback_guide"
     ]
   },
-  "updated_at": "2026-12-08 14:29",
+  "updated_at": "2026-12-09 10:30",
   "daily_posts": {
-    "2026-12-01": {
-      "spotlights": [
-        "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
-        "Başyayla Belediye Başkanlığı Memur Alım İlanı"
-      ],
-      "last_update": "2026-12-01 19:29:27",
-      "daily_table": {
-        "time": "19:29:27",
-        "fingerprint": [
-          "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı Sözleşmeli Destek Personeli Alım İlanı",
-          "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
-          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Bilişim Personeli Alım İlanı",
-          "Başyayla Belediye Başkanlığı Memur Alım İlanı",
-          "Manisa Celal Bayar Üniversitesi Rektörlüğü Akademik Personel Alım İlanı",
-          "TÜRASAŞ Genel Müdürlüğünden Daimi İşçi Alım İlanı"
-        ]
-      }
-    },
     "2026-12-02": {
       "spotlights": [
         "TÜRASAŞ Genel Müdürlüğünden Daimi İşçi Alım İlanı",
@@ -249,6 +234,12 @@
         "TCDD İşletmesi Genel Müdürlüğü Müfettiş Yardımcısı Alım İlanı"
       ],
       "last_update": "2026-12-08 17:29:32"
+    },
+    "2026-12-09": {
+      "fallback_guide": {
+        "time": "13:30:27"
+      },
+      "last_update": "2026-12-09 13:30:27"
     }
   }
 }
