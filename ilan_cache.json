@@ -122,10 +122,11 @@
       "daily_table"
     ],
     "2026-12-10": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-10 10:31",
+  "updated_at": "2026-12-10 16:29",
   "daily_posts": {
     "2026-12-03": {
       "spotlights": [
@@ -245,7 +246,18 @@
         "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı",
         "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı"
       ],
-      "last_update": "2026-12-10 13:31:01"
+      "last_update": "2026-12-10 19:29:46",
+      "daily_table": {
+        "time": "19:29:46",
+        "fingerprint": [
+          "T.C. İstanbul Üniversitesi Cerrahpaşa Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
+          "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı",
+          "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
+          "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı",
+          "Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı"
+        ]
+      }
     }
   }
 }
