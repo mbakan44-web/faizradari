@@ -22,7 +22,8 @@
     "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM - 14 ADET",
     "DİCLE KALKINMA AJANSI - 4 UZMAN PERSONEL ALIM İLANI",
     "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
-    "TCDD İşletmesi Genel Müdürlüğü Müfettiş Yardımcısı Alım İlanı"
+    "TCDD İşletmesi Genel Müdürlüğü Müfettiş Yardımcısı Alım İlanı",
+    "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -118,28 +119,13 @@
     "2026-12-09": [
       "fallback_guide",
       "daily_table"
+    ],
+    "2026-12-10": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-09 16:31",
+  "updated_at": "2026-12-10 08:30",
   "daily_posts": {
-    "2026-12-02": {
-      "spotlights": [
-        "TÜRASAŞ Genel Müdürlüğünden Daimi İşçi Alım İlanı",
-        "Sağlık Bilimleri Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı"
-      ],
-      "last_update": "2026-12-02 19:46:57",
-      "daily_table": {
-        "time": "19:46:57",
-        "fingerprint": [
-          "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı Sözleşmeli Destek Personeli Alım İlanı",
-          "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
-          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Bilişim Personeli Alım İlanı",
-          "Başyayla Belediye Başkanlığı Memur Alım İlanı",
-          "TÜRASAŞ Genel Müdürlüğünden Daimi İşçi Alım İlanı",
-          "Sağlık Bilimleri Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı"
-        ]
-      }
-    },
     "2026-12-03": {
       "spotlights": [
         "Et ve Süt Kurumu Genel Müdürlüğünden Engelli Personel Alım İlanı",
@@ -252,6 +238,12 @@
           "Et ve Süt Kurumu Genel Müdürlüğünden Sürekli İşçi Alım İlanı"
         ]
       }
+    },
+    "2026-12-10": {
+      "spotlights": [
+        "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı"
+      ],
+      "last_update": "2026-12-10 11:30:35"
     }
   }
 }
