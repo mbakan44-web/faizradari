@@ -23,7 +23,8 @@
     "DİCLE KALKINMA AJANSI - 4 UZMAN PERSONEL ALIM İLANI",
     "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
     "TCDD İşletmesi Genel Müdürlüğü Müfettiş Yardımcısı Alım İlanı",
-    "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı"
+    "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı",
+    "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -124,7 +125,7 @@
       "spotlight"
     ]
   },
-  "updated_at": "2026-12-10 08:30",
+  "updated_at": "2026-12-10 10:31",
   "daily_posts": {
     "2026-12-03": {
       "spotlights": [
@@ -241,9 +242,10 @@
     },
     "2026-12-10": {
       "spotlights": [
-        "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı"
+        "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı",
+        "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı"
       ],
-      "last_update": "2026-12-10 11:30:35"
+      "last_update": "2026-12-10 13:31:01"
     }
   }
 }
