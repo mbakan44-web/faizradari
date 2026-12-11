@@ -24,7 +24,8 @@
     "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
     "TCDD İşletmesi Genel Müdürlüğü Müfettiş Yardımcısı Alım İlanı",
     "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı",
-    "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı"
+    "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
+    "BURSA TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2 SÖZLEŞMELİ DESTEK PERSONELİ ALIMI"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -124,28 +125,13 @@
     "2026-12-10": [
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-11": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-10 16:29",
+  "updated_at": "2026-12-11 08:30",
   "daily_posts": {
-    "2026-12-03": {
-      "spotlights": [
-        "Et ve Süt Kurumu Genel Müdürlüğünden Engelli Personel Alım İlanı",
-        "İstanbul Bilgi Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı"
-      ],
-      "last_update": "2026-12-03 19:29:57",
-      "daily_table": {
-        "time": "19:29:57",
-        "fingerprint": [
-          "Dışişleri Bakanlığı Avrupa Birliği Başkanlığı Sözleşmeli Destek Personeli Alım İlanı",
-          "Bandırma Onyedi Eylül Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
-          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Bilişim Personeli Alım İlanı",
-          "Başyayla Belediye Başkanlığı Memur Alım İlanı",
-          "TÜRASAŞ Genel Müdürlüğünden Daimi İşçi Alım İlanı",
-          "Et ve Süt Kurumu Genel Müdürlüğünden Engelli Personel Alım İlanı"
-        ]
-      }
-    },
     "2026-12-04": {
       "spotlights": [
         "Sağlık Bakanlığı Teftiş Kurulu Başkanlığı Müfettiş Yardımcılığı Giriş Sınavı İlanı",
@@ -258,6 +244,12 @@
           "Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı"
         ]
       }
+    },
+    "2026-12-11": {
+      "spotlights": [
+        "BURSA TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2 SÖZLEŞMELİ DESTEK PERSONELİ ALIMI"
+      ],
+      "last_update": "2026-12-11 11:30:44"
     }
   }
 }
