@@ -127,10 +127,11 @@
       "daily_table"
     ],
     "2026-12-11": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-11 08:30",
+  "updated_at": "2026-12-11 16:29",
   "daily_posts": {
     "2026-12-04": {
       "spotlights": [
@@ -249,7 +250,18 @@
       "spotlights": [
         "BURSA TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2 SÖZLEŞMELİ DESTEK PERSONELİ ALIMI"
       ],
-      "last_update": "2026-12-11 11:30:44"
+      "last_update": "2026-12-11 19:29:21",
+      "daily_table": {
+        "time": "19:29:21",
+        "fingerprint": [
+          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
+          "T.C. İstanbul Üniversitesi Cerrahpaşa Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
+          "Niğde İli Bozköy Belediye Başkanlığından Zabıta Memuru Alım İlanı",
+          "Ankara Kalkınma Ajansı Personel Alım İlanı",
+          "İstinye Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
+        ]
+      }
     }
   }
 }
