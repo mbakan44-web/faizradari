@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 06:29",
+  "updated_at": "2026-12-11 08:30",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -390,10 +390,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-12-03": [
-      "haber",
-      "analiz"
-    ],
     "2026-12-04": [
       "haber",
       "analiz"
@@ -421,6 +417,9 @@
     "2026-12-10": [
       "haber",
       "analiz"
+    ],
+    "2026-12-11": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -532,6 +531,11 @@
     {
       "date": "2026-12-10",
       "headline": "FED FAİZ KARARI 2026 NE OLDU? Aralık ayı FED aralık ayı faiz kararı sonucu",
+      "category": "MERKEZ BANKASI & FAİZ"
+    },
+    {
+      "date": "2026-12-11",
+      "headline": "SON DAKİKA | Borsa perşembe gününü yükselişle tamamladı",
       "category": "MERKEZ BANKASI & FAİZ"
     }
   ]
