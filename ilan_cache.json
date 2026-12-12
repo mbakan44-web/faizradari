@@ -25,7 +25,8 @@
     "TCDD İşletmesi Genel Müdürlüğü Müfettiş Yardımcısı Alım İlanı",
     "İstanbul İli Zeytinburnu Belediye Başkanlığından Zabıta Memuru Alım İlanı",
     "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
-    "BURSA TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2 SÖZLEŞMELİ DESTEK PERSONELİ ALIMI"
+    "BURSA TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2 SÖZLEŞMELİ DESTEK PERSONELİ ALIMI",
+    "Hazine ve Maliye Bakanlığı Sınav Duyurusu"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -129,28 +130,13 @@
     "2026-12-11": [
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-12": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-11 16:29",
+  "updated_at": "2026-12-12 08:30",
   "daily_posts": {
-    "2026-12-04": {
-      "spotlights": [
-        "Sağlık Bakanlığı Teftiş Kurulu Başkanlığı Müfettiş Yardımcılığı Giriş Sınavı İlanı",
-        "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı"
-      ],
-      "last_update": "2026-12-04 19:30:28",
-      "daily_table": {
-        "time": "19:30:28",
-        "fingerprint": [
-          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Başyayla Belediye Başkanlığı Memur Alım İlanı",
-          "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı",
-          "Et ve Süt Kurumu Genel Müdürlüğünden Sürekli İşçi Alım İlanı",
-          "Necmettin Erbakan Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
-          "Sağlık Bilimleri Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı"
-        ]
-      }
-    },
     "2026-12-05": {
       "spotlights": [
         "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
@@ -262,6 +248,12 @@
           "İstinye Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
         ]
       }
+    },
+    "2026-12-12": {
+      "spotlights": [
+        "Hazine ve Maliye Bakanlığı Sınav Duyurusu"
+      ],
+      "last_update": "2026-12-12 11:30:34"
     }
   }
 }
