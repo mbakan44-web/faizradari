@@ -135,28 +135,13 @@
     "2026-12-12": [
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-13": [
+      "fallback_guide"
     ]
   },
-  "updated_at": "2026-12-12 16:29",
+  "updated_at": "2026-12-13 10:30",
   "daily_posts": {
-    "2026-12-05": {
-      "spotlights": [
-        "BANDIRMA ONYEDİ EYLÜL ÜNİVERSİTESİ REKTÖRLÜĞÜ - 4/B SÖZLEŞMELİ PERSONEL ALIM İLANI (2026-02)",
-        "Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı"
-      ],
-      "last_update": "2026-12-05 19:29:30",
-      "daily_table": {
-        "time": "19:29:30",
-        "fingerprint": [
-          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı",
-          "Başyayla Belediye Başkanlığı Memur Alım İlanı",
-          "Et ve Süt Kurumu Genel Müdürlüğünden Sürekli İşçi Alım İlanı",
-          "Bandırma Onyedi Eylül Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı",
-          "Sağlık Bilimleri Üniversitesi Rektörlüğünden Öğretim Üyesi Alım İlanı"
-        ]
-      }
-    },
     "2026-12-06": {
       "spotlights": [
         "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM - 14 ADET",
@@ -268,6 +253,12 @@
           "İstanbul Beykent Üniversitesi Rektörlüğü Araştırma Görevlisi Alım İlanı"
         ]
       }
+    },
+    "2026-12-13": {
+      "fallback_guide": {
+        "time": "13:30:08"
+      },
+      "last_update": "2026-12-13 13:30:08"
     }
   }
 }
