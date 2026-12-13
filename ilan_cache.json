@@ -137,10 +137,11 @@
       "daily_table"
     ],
     "2026-12-13": [
-      "fallback_guide"
+      "fallback_guide",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-13 10:30",
+  "updated_at": "2026-12-13 16:29",
   "daily_posts": {
     "2026-12-06": {
       "spotlights": [
@@ -258,7 +259,18 @@
       "fallback_guide": {
         "time": "13:30:08"
       },
-      "last_update": "2026-12-13 13:30:08"
+      "last_update": "2026-12-13 19:29:38",
+      "daily_table": {
+        "time": "19:29:38",
+        "fingerprint": [
+          "Marmara Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
+          "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
+          "Niğde İli Bozköy Belediye Başkanlığından Zabıta Memuru Alım İlanı",
+          "Alanya Alaaddin Keykubat Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
+          "İstinye Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
+        ]
+      }
     }
   }
 }
