@@ -27,7 +27,8 @@
     "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
     "BURSA TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2 SÖZLEŞMELİ DESTEK PERSONELİ ALIMI",
     "Hazine ve Maliye Bakanlığı Sınav Duyurusu",
-    "TARIM VE ORMAN BAKANLIĞI - 128 SÖZLEŞMELİ PERSONEL ALIM İLANI"
+    "TARIM VE ORMAN BAKANLIĞI - 128 SÖZLEŞMELİ PERSONEL ALIM İLANI",
+    "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -139,28 +140,13 @@
     "2026-12-13": [
       "fallback_guide",
       "daily_table"
+    ],
+    "2026-12-14": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-13 16:29",
+  "updated_at": "2026-12-14 08:30",
   "daily_posts": {
-    "2026-12-06": {
-      "spotlights": [
-        "KARAYOLLARI GENEL MÜDÜRLÜĞÜ - SÖZLEŞMELİ PERSONEL ALIM - 14 ADET",
-        "DİCLE KALKINMA AJANSI - 4 UZMAN PERSONEL ALIM İLANI"
-      ],
-      "last_update": "2026-12-06 19:29:24",
-      "daily_table": {
-        "time": "19:29:24",
-        "fingerprint": [
-          "Selçuk Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Doğa Koruma Milli Parklar Genel Müdürlüğü Sözleşmeli Personel Alım İlanı",
-          "Başyayla Belediye Başkanlığı Memur Alım İlanı",
-          "Et ve Süt Kurumu Genel Müdürlüğünden Sürekli İşçi Alım İlanı",
-          "Kuzey Anadolu Kalkınma Ajansı Personel Alım İlanı",
-          "Mersin Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
-        ]
-      }
-    },
     "2026-12-07": {
       "fallback_guide": {
         "time": "13:30:51"
@@ -271,6 +257,12 @@
           "İstinye Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
         ]
       }
+    },
+    "2026-12-14": {
+      "spotlights": [
+        "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı"
+      ],
+      "last_update": "2026-12-14 11:30:31"
     }
   }
 }
