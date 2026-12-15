@@ -148,10 +148,11 @@
       "daily_table"
     ],
     "2026-12-15": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-15 10:30",
+  "updated_at": "2026-12-15 16:29",
   "daily_posts": {
     "2026-12-08": {
       "spotlights": [
@@ -269,7 +270,18 @@
       "spotlights": [
         "Süre Uzatımı İlanı ( İçişleri Bakanlığı )"
       ],
-      "last_update": "2026-12-15 13:30:22"
+      "last_update": "2026-12-15 19:29:30",
+      "daily_table": {
+        "time": "19:29:30",
+        "fingerprint": [
+          "Marmara Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
+          "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı",
+          "Adalet Bakanlığı Sözleşmeli Mühendis Alım İlanı",
+          "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
+          "Niğde İli Bozköy Belediye Başkanlığından Zabıta Memuru Alım İlanı"
+        ]
+      }
     }
   }
 }
