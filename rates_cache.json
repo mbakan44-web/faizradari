@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 06:29",
+  "updated_at": "2026-12-16 08:29",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -389,10 +389,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-12-08": [
-      "haber",
-      "analiz"
-    ],
     "2026-12-09": [
       "haber",
       "analiz"
@@ -420,6 +416,9 @@
     "2026-12-15": [
       "haber",
       "analiz"
+    ],
+    "2026-12-16": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -557,6 +556,11 @@
       "date": "2026-12-15",
       "headline": "ASGARİ ÜCRET İKİNCİ TOPLANTISI BUGÜN MÜ? 2027 Asgari Ücret Ne Kadar Olacak? İlk Toplantı Sona Erdi, Gözler İkinci Toplantıda",
       "category": "MAAŞ, VERGİ & EKONOMİ"
+    },
+    {
+      "date": "2026-12-16",
+      "headline": "TCMB açıkladı! Konut fiyatları reel olarak yüzde 8,1 geriledi",
+      "category": "MERKEZ BANKASI & FAİZ"
     }
   ]
 }
