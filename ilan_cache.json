@@ -159,10 +159,11 @@
       "daily_table"
     ],
     "2026-12-17": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-17 10:31",
+  "updated_at": "2026-12-17 16:29",
   "daily_posts": {
     "2026-12-10": {
       "spotlights": [
@@ -291,7 +292,18 @@
       "spotlights": [
         "TPAO Genel Müdürlüğünden 118 Personel Alımı Hakkında Duyuru"
       ],
-      "last_update": "2026-12-17 13:31:32"
+      "last_update": "2026-12-17 19:29:43",
+      "daily_table": {
+        "time": "19:29:43",
+        "fingerprint": [
+          "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı",
+          "Mardin Artuklu Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Adalet Bakanlığı Sözleşmeli Mühendis Alım İlanı",
+          "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
+          "TPAO Batman Bölge Müdürlüğünden 5 Personel Alım İlanı",
+          "Süleyman Demirel Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
+        ]
+      }
     }
   }
 }
