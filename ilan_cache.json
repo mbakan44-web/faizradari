@@ -163,10 +163,11 @@
       "daily_table"
     ],
     "2026-12-18": [
-      "fallback_guide"
+      "fallback_guide",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-18 10:30",
+  "updated_at": "2026-12-18 16:29",
   "daily_posts": {
     "2026-12-11": {
       "spotlights": [
@@ -294,7 +295,18 @@
       "fallback_guide": {
         "time": "13:30:17"
       },
-      "last_update": "2026-12-18 13:30:17"
+      "last_update": "2026-12-18 19:29:28",
+      "daily_table": {
+        "time": "19:29:28",
+        "fingerprint": [
+          "Mardin Artuklu Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı",
+          "Adalet Bakanlığı Sözleşmeli Mühendis Alım İlanı",
+          "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
+          "Adıyaman Belediye Başkanlığı Memur Alım İlanı",
+          "Yüksek İhtisas Üniversitesi Rektörlüğünden Akademik Personel Alım İlanı"
+        ]
+      }
     }
   }
 }
