@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 06:30",
+  "updated_at": "2026-12-18 08:30",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -388,10 +388,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-12-10": [
-      "haber",
-      "analiz"
-    ],
     "2026-12-11": [
       "haber",
       "analiz"
@@ -419,6 +415,9 @@
     "2026-12-17": [
       "haber",
       "analiz"
+    ],
+    "2026-12-18": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -566,6 +565,11 @@
       "date": "2026-12-17",
       "headline": "Resmi Gazete'de yayımlandı: Merkez Bankası reeskont ve avans faiz oranlarını değiştirdi",
       "category": "MERKEZ BANKASI & FAİZ"
+    },
+    {
+      "date": "2026-12-18",
+      "headline": "Kredi kartı ve ihtiyaç kredileri yapılandırılabilecek",
+      "category": "BANKACILIK & KREDİ KARARI"
     }
   ]
 }
