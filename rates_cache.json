@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 12:29",
+  "updated_at": "2026-12-19 14:29",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -109,8 +109,8 @@
     "Albaraka Türk": 3.27,
     "Vakıf Katılım": 3.19
   },
-  "last_dispatched_slot": "2026-12-19_14_carousel_rehber",
-  "last_dispatched_at": "2026-12-19 14:53:15",
+  "last_dispatched_slot": "2026-12-19_17_makas",
+  "last_dispatched_at": "2026-12-19 17:29:30",
   "last_makas_date": "2026-11-29",
   "last_published_fingerprints": {
     "ihtiyac": {
@@ -271,48 +271,48 @@
       "fingerprint": "analiz_4"
     },
     "makas": {
-      "date": "2026-12-18",
-      "time": "17:30:10",
+      "date": "2026-12-19",
+      "time": "17:29:30",
       "fingerprint": [
         [
-          "GOLD_ON Dijital",
-          25.64
+          "GOLD_Dünya Katılım",
+          58.15
         ],
         [
           "GOLD_HadiBank",
-          32.9
+          82.68
         ],
         [
-          "GOLD_Dünya Katılım",
-          39.34
+          "GOLD_Vakıf Katılım",
+          116.15
         ],
         [
           "GOLD_Hayat Finans",
-          42.52
+          123.47
         ],
         [
-          "GOLD_Misyon Bank",
-          46.05
+          "GOLD_Albaraka Türk",
+          130.61
         ],
         [
           "USD_Alternatif Bank",
           0.09
         ],
         [
-          "USD_Dünya Katılım",
-          0.09
-        ],
-        [
           "USD_DestekBank",
-          0.15
+          0.14
         ],
         [
-          "USD_Misyon Bank",
-          0.16
+          "USD_Dünya Katılım",
+          0.21
         ],
         [
-          "USD_ON Dijital",
-          0.16
+          "USD_HadiBank",
+          0.45
+        ],
+        [
+          "USD_Vakıf Katılım",
+          0.48
         ]
       ]
     },
@@ -385,7 +385,8 @@
     ],
     "2026-12-19": [
       "bulten",
-      "carousel_rehber"
+      "carousel_rehber",
+      "makas"
     ]
   },
   "daily_instagram_posts": {
@@ -418,7 +419,8 @@
       "analiz"
     ],
     "2026-12-19": [
-      "haber"
+      "haber",
+      "makas"
     ]
   },
   "dispatched_news_history": [
