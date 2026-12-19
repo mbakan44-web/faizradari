@@ -165,27 +165,13 @@
     "2026-12-18": [
       "fallback_guide",
       "daily_table"
+    ],
+    "2026-12-19": [
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-18 16:29",
+  "updated_at": "2026-12-19 16:29",
   "daily_posts": {
-    "2026-12-11": {
-      "spotlights": [
-        "BURSA TEKNİK ÜNİVERSİTESİ REKTÖRLÜĞÜ - 2 SÖZLEŞMELİ DESTEK PERSONELİ ALIMI"
-      ],
-      "last_update": "2026-12-11 19:29:21",
-      "daily_table": {
-        "time": "19:29:21",
-        "fingerprint": [
-          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
-          "T.C. İstanbul Üniversitesi Cerrahpaşa Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
-          "Niğde İli Bozköy Belediye Başkanlığından Zabıta Memuru Alım İlanı",
-          "Ankara Kalkınma Ajansı Personel Alım İlanı",
-          "İstinye Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
-        ]
-      }
-    },
     "2026-12-12": {
       "spotlights": [
         "Hazine ve Maliye Bakanlığı Sınav Duyurusu",
@@ -307,6 +293,20 @@
           "Yüksek İhtisas Üniversitesi Rektörlüğünden Akademik Personel Alım İlanı"
         ]
       }
+    },
+    "2026-12-19": {
+      "daily_table": {
+        "time": "19:29:57",
+        "fingerprint": [
+          "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı",
+          "Mardin Artuklu Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Adalet Bakanlığı Sözleşmeli Mühendis Alım İlanı",
+          "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
+          "Adıyaman Belediye Başkanlığı Memur Alım İlanı",
+          "Yüksek İhtisas Üniversitesi Rektörlüğünden Akademik Personel Alım İlanı"
+        ]
+      },
+      "last_update": "2026-12-19 19:29:57"
     }
   }
 }
