@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 06:29",
+  "updated_at": "2026-12-20 08:30",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -387,10 +387,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-12-12": [
-      "haber",
-      "analiz"
-    ],
     "2026-12-13": [
       "haber",
       "analiz"
@@ -418,6 +414,9 @@
     "2026-12-19": [
       "haber",
       "makas"
+    ],
+    "2026-12-20": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -574,6 +573,11 @@
     {
       "date": "2026-12-19",
       "headline": "Merkez Bankası, 2027 yılı para politikası ve yol haritasını açıkladı",
+      "category": "MERKEZ BANKASI & FAİZ"
+    },
+    {
+      "date": "2026-12-20",
+      "headline": "TCMB 2027 toplantı takvimini açıkladı: Para Politikası Kurulu 8 kez toplanacak",
       "category": "MERKEZ BANKASI & FAİZ"
     }
   ]
