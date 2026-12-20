@@ -168,28 +168,13 @@
     ],
     "2026-12-19": [
       "daily_table"
+    ],
+    "2026-12-20": [
+      "fallback_guide"
     ]
   },
-  "updated_at": "2026-12-19 16:29",
+  "updated_at": "2026-12-20 10:30",
   "daily_posts": {
-    "2026-12-12": {
-      "spotlights": [
-        "Hazine ve Maliye Bakanlığı Sınav Duyurusu",
-        "TARIM VE ORMAN BAKANLIĞI - 128 SÖZLEŞMELİ PERSONEL ALIM İLANI"
-      ],
-      "last_update": "2026-12-12 19:29:44",
-      "daily_table": {
-        "time": "19:29:44",
-        "fingerprint": [
-          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
-          "Munzur Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
-          "Niğde İli Bozköy Belediye Başkanlığından Zabıta Memuru Alım İlanı",
-          "Sinop Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı",
-          "İstanbul Beykent Üniversitesi Rektörlüğü Araştırma Görevlisi Alım İlanı"
-        ]
-      }
-    },
     "2026-12-13": {
       "fallback_guide": {
         "time": "13:30:08"
@@ -307,6 +292,12 @@
         ]
       },
       "last_update": "2026-12-19 19:29:57"
+    },
+    "2026-12-20": {
+      "fallback_guide": {
+        "time": "13:30:10"
+      },
+      "last_update": "2026-12-20 13:30:10"
     }
   }
 }
