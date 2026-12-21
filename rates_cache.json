@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 14:29",
+  "updated_at": "2026-12-21 14:56",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -110,7 +110,7 @@
     "Vakıf Katılım": 3.19
   },
   "last_dispatched_slot": "2026-12-21_17_makas",
-  "last_dispatched_at": "2026-12-21 17:29:28",
+  "last_dispatched_at": "2026-12-21 17:56:19",
   "last_makas_date": "2026-11-29",
   "last_published_fingerprints": {
     "ihtiyac": {
@@ -272,27 +272,27 @@
     },
     "makas": {
       "date": "2026-12-21",
-      "time": "17:29:28",
+      "time": "17:56:19",
       "fingerprint": [
         [
           "GOLD_ON Dijital",
-          24.43
-        ],
-        [
-          "GOLD_HadiBank",
-          32.8
+          24.87
         ],
         [
           "GOLD_Dünya Katılım",
-          38.86
-        ],
-        [
-          "GOLD_Hayat Finans",
-          41.71
+          39.06
         ],
         [
           "GOLD_Misyon Bank",
-          42.6
+          54.04
+        ],
+        [
+          "GOLD_Fibabanka",
+          54.29
+        ],
+        [
+          "GOLD_getirfinans",
+          54.2
         ],
         [
           "USD_Alternatif Bank",
@@ -300,19 +300,19 @@
         ],
         [
           "USD_Dünya Katılım",
-          0.09
+          0.1
         ],
         [
           "USD_DestekBank",
           0.13
         ],
         [
-          "USD_Misyon Bank",
-          0.14
+          "USD_ON Dijital",
+          0.15
         ],
         [
-          "USD_Hayat Finans",
-          0.15
+          "USD_Vakıf Katılım",
+          0.24
         ]
       ]
     },
