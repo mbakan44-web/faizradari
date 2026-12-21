@@ -33,7 +33,8 @@
     "Süre Uzatımı İlanı ( İçişleri Bakanlığı )",
     "Orta Doğu Teknik Üniversitesi Rektörlüğünden Araştırma Görevlisi Alım İlanı",
     "TPAO Batman Bölge Müdürlüğünden 5 Personel Alım İlanı",
-    "TPAO Genel Müdürlüğünden 118 Personel Alımı Hakkında Duyuru"
+    "TPAO Genel Müdürlüğünden 118 Personel Alımı Hakkında Duyuru",
+    "Cumhurbaşkanlığı Diyanet İşleri Başkanlığı Diyanet İşleri Uzman Yardımcısı Alım İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -172,27 +173,13 @@
     "2026-12-20": [
       "fallback_guide",
       "daily_table"
+    ],
+    "2026-12-21": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-20 16:29",
+  "updated_at": "2026-12-21 08:30",
   "daily_posts": {
-    "2026-12-13": {
-      "fallback_guide": {
-        "time": "13:30:08"
-      },
-      "last_update": "2026-12-13 19:29:38",
-      "daily_table": {
-        "time": "19:29:38",
-        "fingerprint": [
-          "Marmara Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
-          "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
-          "Niğde İli Bozköy Belediye Başkanlığından Zabıta Memuru Alım İlanı",
-          "Alanya Alaaddin Keykubat Üniversitesi Rektörlüğü Öğretim Üyesi Alım İlanı",
-          "İstinye Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
-        ]
-      }
-    },
     "2026-12-14": {
       "spotlights": [
         "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
@@ -310,6 +297,12 @@
           "Yüksek İhtisas Üniversitesi Rektörlüğünden Akademik Personel Alım İlanı"
         ]
       }
+    },
+    "2026-12-21": {
+      "spotlights": [
+        "Cumhurbaşkanlığı Diyanet İşleri Başkanlığı Diyanet İşleri Uzman Yardımcısı Alım İlanı"
+      ],
+      "last_update": "2026-12-21 11:30:46"
     }
   }
 }
