@@ -176,10 +176,11 @@
       "daily_table"
     ],
     "2026-12-21": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-21 10:30",
+  "updated_at": "2026-12-21 16:29",
   "daily_posts": {
     "2026-12-14": {
       "spotlights": [
@@ -304,7 +305,18 @@
         "Cumhurbaşkanlığı Diyanet İşleri Başkanlığı Diyanet İşleri Uzman Yardımcısı Alım İlanı",
         "KÜLTÜR VE TURİZM BAKANLIĞI - KAPADOKYA ALAN BAŞKANLIĞI 15 SÜREKLİ İŞÇİ PERSONEL ALIM İLANI"
       ],
-      "last_update": "2026-12-21 13:30:21"
+      "last_update": "2026-12-21 19:29:31",
+      "daily_table": {
+        "time": "19:29:31",
+        "fingerprint": [
+          "Mardin Artuklu Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Adalet Bakanlığı Sözleşmeli Bilişim Personeli Alım İlanı",
+          "Kültür ve Turizm Bakanlığı Devlet Tiyatroları Genel Müdürlüğünden Sözleşmeli Personel Alım İlanı",
+          "Adıyaman Belediye Başkanlığı Memur Alım İlanı",
+          "TPAO Batman Bölge Müdürlüğünden 5 Personel Alım İlanı",
+          "Samsun Üniversitesi Öğretim Elemanı Alım İlanı"
+        ]
+      }
     }
   }
 }
