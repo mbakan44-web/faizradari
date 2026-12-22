@@ -35,7 +35,8 @@
     "TPAO Batman Bölge Müdürlüğünden 5 Personel Alım İlanı",
     "TPAO Genel Müdürlüğünden 118 Personel Alımı Hakkında Duyuru",
     "Cumhurbaşkanlığı Diyanet İşleri Başkanlığı Diyanet İşleri Uzman Yardımcısı Alım İlanı",
-    "KÜLTÜR VE TURİZM BAKANLIĞI - KAPADOKYA ALAN BAŞKANLIĞI 15 SÜREKLİ İŞÇİ PERSONEL ALIM İLANI"
+    "KÜLTÜR VE TURİZM BAKANLIĞI - KAPADOKYA ALAN BAŞKANLIĞI 15 SÜREKLİ İŞÇİ PERSONEL ALIM İLANI",
+    "Ankara Emniyet Genel Müdürlüğü Polis Akademisi Başkanlığı 8.Dönem PAEM Sivil Kaynaklı Adayların Giriş Sınav İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -178,28 +179,13 @@
     "2026-12-21": [
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-22": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-21 16:29",
+  "updated_at": "2026-12-22 11:10",
   "daily_posts": {
-    "2026-12-14": {
-      "spotlights": [
-        "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
-        "SİBER GÜVENLİK BAŞKANLIĞI - 2026 YILI SÖZLEŞMELİ PERSONEL ALIM İLANI"
-      ],
-      "last_update": "2026-12-14 19:29:54",
-      "daily_table": {
-        "time": "19:29:54",
-        "fingerprint": [
-          "Marmara Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
-          "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı",
-          "Kültür ve Turizm Bakanlığından Sözleşmeli Restoratör Alım İlanı",
-          "Niğde İli Bozköy Belediye Başkanlığından Zabıta Memuru Alım İlanı",
-          "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı"
-        ]
-      }
-    },
     "2026-12-15": {
       "spotlights": [
         "Süre Uzatımı İlanı ( İçişleri Bakanlığı )"
@@ -317,6 +303,12 @@
           "Samsun Üniversitesi Öğretim Elemanı Alım İlanı"
         ]
       }
+    },
+    "2026-12-22": {
+      "spotlights": [
+        "Ankara Emniyet Genel Müdürlüğü Polis Akademisi Başkanlığı 8.Dönem PAEM Sivil Kaynaklı Adayların Giriş Sınav İlanı"
+      ],
+      "last_update": "2026-12-22 14:10:24"
     }
   }
 }
