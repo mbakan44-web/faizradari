@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 06:29",
+  "updated_at": "2026-12-22 08:30",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -388,10 +388,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-12-14": [
-      "haber",
-      "analiz"
-    ],
     "2026-12-15": [
       "haber",
       "analiz"
@@ -419,6 +415,9 @@
     "2026-12-21": [
       "haber",
       "analiz"
+    ],
+    "2026-12-22": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -585,6 +584,11 @@
     {
       "date": "2026-12-21",
       "headline": "Fitch ve S&P'den Türkiye için 2027 öngörüleri",
+      "category": "MERKEZ BANKASI & FAİZ"
+    },
+    {
+      "date": "2026-12-22",
+      "headline": "Fed, büyük bankaların ek sermaye gerekliliğini mevcut seviyesinde tutacak",
       "category": "MERKEZ BANKASI & FAİZ"
     }
   ]
