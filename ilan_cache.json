@@ -181,10 +181,11 @@
       "daily_table"
     ],
     "2026-12-22": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-22 11:10",
+  "updated_at": "2026-12-22 16:36",
   "daily_posts": {
     "2026-12-15": {
       "spotlights": [
@@ -308,7 +309,18 @@
       "spotlights": [
         "Ankara Emniyet Genel Müdürlüğü Polis Akademisi Başkanlığı 8.Dönem PAEM Sivil Kaynaklı Adayların Giriş Sınav İlanı"
       ],
-      "last_update": "2026-12-22 14:10:24"
+      "last_update": "2026-12-22 19:36:01",
+      "daily_table": {
+        "time": "19:36:01",
+        "fingerprint": [
+          "Afyonkarahisar İli Emirdağ Belediye Başkanlığı Sözleşmeli Personel Alım İlanı",
+          "Trabzon Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Kültür ve Turizm Bakanlığı Devlet Tiyatroları Genel Müdürlüğünden Sözleşmeli Personel Alım İlanı",
+          "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
+          "TPAO Batman Bölge Müdürlüğünden 5 Personel Alım İlanı",
+          "İzmir Demokrasi Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
+        ]
+      }
     }
   }
 }
