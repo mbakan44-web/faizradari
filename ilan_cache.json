@@ -36,7 +36,8 @@
     "TPAO Genel Müdürlüğünden 118 Personel Alımı Hakkında Duyuru",
     "Cumhurbaşkanlığı Diyanet İşleri Başkanlığı Diyanet İşleri Uzman Yardımcısı Alım İlanı",
     "KÜLTÜR VE TURİZM BAKANLIĞI - KAPADOKYA ALAN BAŞKANLIĞI 15 SÜREKLİ İŞÇİ PERSONEL ALIM İLANI",
-    "Ankara Emniyet Genel Müdürlüğü Polis Akademisi Başkanlığı 8.Dönem PAEM Sivil Kaynaklı Adayların Giriş Sınav İlanı"
+    "Ankara Emniyet Genel Müdürlüğü Polis Akademisi Başkanlığı 8.Dönem PAEM Sivil Kaynaklı Adayların Giriş Sınav İlanı",
+    "İstanbul Gelişim Üniversitesi Akademik Personel Alım İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -185,10 +186,11 @@
       "daily_table"
     ],
     "2026-12-23": [
-      "fallback_guide"
+      "fallback_guide",
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-23 10:30",
+  "updated_at": "2026-12-23 12:29",
   "daily_posts": {
     "2026-12-16": {
       "spotlights": [
@@ -312,7 +314,10 @@
       "fallback_guide": {
         "time": "13:30:18"
       },
-      "last_update": "2026-12-23 13:30:18"
+      "last_update": "2026-12-23 15:29:37",
+      "spotlights": [
+        "İstanbul Gelişim Üniversitesi Akademik Personel Alım İlanı"
+      ]
     }
   }
 }
