@@ -187,10 +187,11 @@
     ],
     "2026-12-23": [
       "fallback_guide",
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-23 12:29",
+  "updated_at": "2026-12-23 16:42",
   "daily_posts": {
     "2026-12-16": {
       "spotlights": [
@@ -314,10 +315,21 @@
       "fallback_guide": {
         "time": "13:30:18"
       },
-      "last_update": "2026-12-23 15:29:37",
+      "last_update": "2026-12-23 19:42:53",
       "spotlights": [
         "İstanbul Gelişim Üniversitesi Akademik Personel Alım İlanı"
-      ]
+      ],
+      "daily_table": {
+        "time": "19:42:53",
+        "fingerprint": [
+          "Kültür ve Turizm Bakanlığı Devlet Tiyatroları Genel Müdürlüğünden Sözleşmeli Personel Alım İlanı",
+          "Afyonkarahisar İli Emirdağ Belediye Başkanlığı Sözleşmeli Personel Alım İlanı",
+          "Trabzon Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
+          "İzmir Demokrasi Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı",
+          "Yaşar Üniversitesi Rektörlüğü Öğretim Görevlisi Alım İlanı"
+        ]
+      }
     }
   }
 }
