@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 06:29",
+  "updated_at": "2026-12-23 08:30",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -387,10 +387,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-12-15": [
-      "haber",
-      "analiz"
-    ],
     "2026-12-16": [
       "haber",
       "analiz"
@@ -418,6 +414,9 @@
     "2026-12-22": [
       "haber",
       "makas"
+    ],
+    "2026-12-23": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -590,6 +589,11 @@
       "date": "2026-12-22",
       "headline": "Fed, büyük bankaların ek sermaye gerekliliğini mevcut seviyesinde tutacak",
       "category": "MERKEZ BANKASI & FAİZ"
+    },
+    {
+      "date": "2026-12-23",
+      "headline": "Hanehalkı enflasyon beklentisi ılımlı yükseldi",
+      "category": "ENFLASYON & TÜİK VERİSİ"
     }
   ]
 }
