@@ -183,27 +183,13 @@
     "2026-12-22": [
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-23": [
+      "fallback_guide"
     ]
   },
-  "updated_at": "2026-12-22 16:36",
+  "updated_at": "2026-12-23 10:30",
   "daily_posts": {
-    "2026-12-15": {
-      "spotlights": [
-        "Süre Uzatımı İlanı ( İçişleri Bakanlığı )"
-      ],
-      "last_update": "2026-12-15 19:29:30",
-      "daily_table": {
-        "time": "19:29:30",
-        "fingerprint": [
-          "Marmara Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
-          "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı",
-          "Adalet Bakanlığı Sözleşmeli Mühendis Alım İlanı",
-          "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
-          "Niğde İli Bozköy Belediye Başkanlığından Zabıta Memuru Alım İlanı"
-        ]
-      }
-    },
     "2026-12-16": {
       "spotlights": [
         "Orta Doğu Teknik Üniversitesi Rektörlüğünden Araştırma Görevlisi Alım İlanı",
@@ -321,6 +307,12 @@
           "İzmir Demokrasi Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
         ]
       }
+    },
+    "2026-12-23": {
+      "fallback_guide": {
+        "time": "13:30:18"
+      },
+      "last_update": "2026-12-23 13:30:18"
     }
   }
 }
