@@ -193,10 +193,11 @@
     ],
     "2026-12-24": [
       "fallback_guide",
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-24 12:29",
+  "updated_at": "2026-12-24 16:29",
   "daily_posts": {
     "2026-12-17": {
       "spotlights": [
@@ -322,10 +323,21 @@
       "fallback_guide": {
         "time": "13:31:28"
       },
-      "last_update": "2026-12-24 15:29:32",
+      "last_update": "2026-12-24 19:29:29",
       "spotlights": [
         "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak"
-      ]
+      ],
+      "daily_table": {
+        "time": "19:29:29",
+        "fingerprint": [
+          "Trabzon Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Afyonkarahisar İli Emirdağ Belediye Başkanlığı Sözleşmeli Personel Alım İlanı",
+          "Kültür ve Turizm Bakanlığı Devlet Tiyatroları Genel Müdürlüğünden Sözleşmeli Personel Alım İlanı",
+          "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
+          "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
+          "Siirt Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı"
+        ]
+      }
     }
   }
 }
