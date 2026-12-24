@@ -189,28 +189,13 @@
       "fallback_guide",
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-24": [
+      "fallback_guide"
     ]
   },
-  "updated_at": "2026-12-23 16:42",
+  "updated_at": "2026-12-24 10:31",
   "daily_posts": {
-    "2026-12-16": {
-      "spotlights": [
-        "Orta Doğu Teknik Üniversitesi Rektörlüğünden Araştırma Görevlisi Alım İlanı",
-        "TPAO Batman Bölge Müdürlüğünden 5 Personel Alım İlanı"
-      ],
-      "last_update": "2026-12-16 19:29:44",
-      "daily_table": {
-        "time": "19:29:44",
-        "fingerprint": [
-          "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı",
-          "Atatürk Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
-          "Karabük İli Safranbolu Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
-          "Adalet Bakanlığı Sözleşmeli Mühendis Alım İlanı",
-          "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
-          "Niğde İli Bozköy Belediye Başkanlığından Zabıta Memuru Alım İlanı"
-        ]
-      }
-    },
     "2026-12-17": {
       "spotlights": [
         "TPAO Genel Müdürlüğünden 118 Personel Alımı Hakkında Duyuru"
@@ -330,6 +315,12 @@
           "Yaşar Üniversitesi Rektörlüğü Öğretim Görevlisi Alım İlanı"
         ]
       }
+    },
+    "2026-12-24": {
+      "fallback_guide": {
+        "time": "13:31:28"
+      },
+      "last_update": "2026-12-24 13:31:28"
     }
   }
 }
