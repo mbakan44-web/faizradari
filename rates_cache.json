@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 06:29",
+  "updated_at": "2026-12-24 08:30",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -387,10 +387,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-12-16": [
-      "haber",
-      "analiz"
-    ],
     "2026-12-17": [
       "haber",
       "analiz"
@@ -418,6 +414,9 @@
     "2026-12-23": [
       "haber",
       "analiz"
+    ],
+    "2026-12-24": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
@@ -595,6 +594,11 @@
       "date": "2026-12-23",
       "headline": "Hanehalkı enflasyon beklentisi ılımlı yükseldi",
       "category": "ENFLASYON & TÜİK VERİSİ"
+    },
+    {
+      "date": "2026-12-24",
+      "headline": "Japonya'nın faiz politikasında yapay zeka dönemi",
+      "category": "MERKEZ BANKASI & FAİZ"
     }
   ]
 }
