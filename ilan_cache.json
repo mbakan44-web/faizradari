@@ -199,10 +199,11 @@
       "daily_table"
     ],
     "2026-12-25": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-25 13:33",
+  "updated_at": "2026-12-25 16:29",
   "daily_posts": {
     "2026-12-18": {
       "fallback_guide": {
@@ -332,7 +333,18 @@
         "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı",
         "İçişleri Bakanlığından Stajyer Kontrolör Giriş Sınav İlanı"
       ],
-      "last_update": "2026-12-25 16:33:19"
+      "last_update": "2026-12-25 19:29:25",
+      "daily_table": {
+        "time": "19:29:25",
+        "fingerprint": [
+          "Samsun Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
+          "Afyonkarahisar İli Emirdağ Belediye Başkanlığı Sözleşmeli Personel Alım İlanı",
+          "Kültür ve Turizm Bakanlığı Devlet Tiyatroları Genel Müdürlüğünden Sözleşmeli Personel Alım İlanı",
+          "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
+          "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
+          "Düzce Üniversitesi Öğretim Elemanı Alım İlanı"
+        ]
+      }
     }
   }
 }
