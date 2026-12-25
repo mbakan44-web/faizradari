@@ -39,7 +39,8 @@
     "Ankara Emniyet Genel Müdürlüğü Polis Akademisi Başkanlığı 8.Dönem PAEM Sivil Kaynaklı Adayların Giriş Sınav İlanı",
     "İstanbul Gelişim Üniversitesi Akademik Personel Alım İlanı",
     "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
-    "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı"
+    "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı",
+    "İçişleri Bakanlığından Stajyer Kontrolör Giriş Sınav İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -201,7 +202,7 @@
       "spotlight"
     ]
   },
-  "updated_at": "2026-12-25 08:30",
+  "updated_at": "2026-12-25 13:33",
   "daily_posts": {
     "2026-12-18": {
       "fallback_guide": {
@@ -328,9 +329,10 @@
     },
     "2026-12-25": {
       "spotlights": [
-        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı"
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı",
+        "İçişleri Bakanlığından Stajyer Kontrolör Giriş Sınav İlanı"
       ],
-      "last_update": "2026-12-25 11:30:36"
+      "last_update": "2026-12-25 16:33:19"
     }
   }
 }
