@@ -38,7 +38,8 @@
     "KÜLTÜR VE TURİZM BAKANLIĞI - KAPADOKYA ALAN BAŞKANLIĞI 15 SÜREKLİ İŞÇİ PERSONEL ALIM İLANI",
     "Ankara Emniyet Genel Müdürlüğü Polis Akademisi Başkanlığı 8.Dönem PAEM Sivil Kaynaklı Adayların Giriş Sınav İlanı",
     "İstanbul Gelişim Üniversitesi Akademik Personel Alım İlanı",
-    "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak"
+    "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
+    "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -195,27 +196,13 @@
       "fallback_guide",
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-25": [
+      "spotlight"
     ]
   },
-  "updated_at": "2026-12-24 16:29",
+  "updated_at": "2026-12-25 08:30",
   "daily_posts": {
-    "2026-12-17": {
-      "spotlights": [
-        "TPAO Genel Müdürlüğünden 118 Personel Alımı Hakkında Duyuru"
-      ],
-      "last_update": "2026-12-17 19:29:43",
-      "daily_table": {
-        "time": "19:29:43",
-        "fingerprint": [
-          "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı",
-          "Mardin Artuklu Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Adalet Bakanlığı Sözleşmeli Mühendis Alım İlanı",
-          "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
-          "TPAO Batman Bölge Müdürlüğünden 5 Personel Alım İlanı",
-          "Süleyman Demirel Üniversitesi Rektörlüğünden Öğretim Elemanı Alım İlanı"
-        ]
-      }
-    },
     "2026-12-18": {
       "fallback_guide": {
         "time": "13:30:17"
@@ -338,6 +325,12 @@
           "Siirt Üniversitesi Rektörlüğü Öğretim Elemanı Alım İlanı"
         ]
       }
+    },
+    "2026-12-25": {
+      "spotlights": [
+        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı"
+      ],
+      "last_update": "2026-12-25 11:30:36"
     }
   }
 }
