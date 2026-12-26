@@ -204,10 +204,11 @@
       "daily_table"
     ],
     "2026-12-26": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-26 08:30",
+  "updated_at": "2026-12-26 16:30",
   "daily_posts": {
     "2026-12-19": {
       "daily_table": {
@@ -337,7 +338,18 @@
       "spotlights": [
         "DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ 4/B SÖZLEŞMELİ PERSONEL ALIMI İLANI"
       ],
-      "last_update": "2026-12-26 11:30:34"
+      "last_update": "2026-12-26 19:30:00",
+      "daily_table": {
+        "time": "19:30:00",
+        "fingerprint": [
+          "Kültür ve Turizm Bakanlığı Sözleşmeli Personel Alım İlanı",
+          "Şırnak Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Kadıköy Belediye Başkanlığı Zabıta Memur Alım İlanı",
+          "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
+          "Düzce Üniversitesi Öğretim Elemanı Alım İlanı",
+          "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı"
+        ]
+      }
     }
   }
 }
