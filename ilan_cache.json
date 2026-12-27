@@ -208,10 +208,11 @@
       "daily_table"
     ],
     "2026-12-27": [
-      "fallback_guide"
+      "fallback_guide",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-27 10:30",
+  "updated_at": "2026-12-27 16:29",
   "daily_posts": {
     "2026-12-20": {
       "fallback_guide": {
@@ -344,7 +345,18 @@
       "fallback_guide": {
         "time": "13:30:09"
       },
-      "last_update": "2026-12-27 13:30:09"
+      "last_update": "2026-12-27 19:29:37",
+      "daily_table": {
+        "time": "19:29:37",
+        "fingerprint": [
+          "Şırnak Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Kültür ve Turizm Bakanlığı Sözleşmeli Personel Alım İlanı",
+          "Kadıköy Belediye Başkanlığı Zabıta Memur Alım İlanı",
+          "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
+          "Düzce Üniversitesi Öğretim Elemanı Alım İlanı",
+          "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı"
+        ]
+      }
     }
   }
 }
