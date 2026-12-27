@@ -206,24 +206,13 @@
     "2026-12-26": [
       "spotlight",
       "daily_table"
+    ],
+    "2026-12-27": [
+      "fallback_guide"
     ]
   },
-  "updated_at": "2026-12-26 16:30",
+  "updated_at": "2026-12-27 10:30",
   "daily_posts": {
-    "2026-12-19": {
-      "daily_table": {
-        "time": "19:29:57",
-        "fingerprint": [
-          "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı Sözleşmeli Personel Alım İlanı",
-          "Mardin Artuklu Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
-          "Adalet Bakanlığı Sözleşmeli Mühendis Alım İlanı",
-          "Tarım ve Orman Bakanlığı Orman Genel Müdürlüğünden Koruma ve Güvenlik Görevlisi Alım İlanı",
-          "Adıyaman Belediye Başkanlığı Memur Alım İlanı",
-          "Yüksek İhtisas Üniversitesi Rektörlüğünden Akademik Personel Alım İlanı"
-        ]
-      },
-      "last_update": "2026-12-19 19:29:57"
-    },
     "2026-12-20": {
       "fallback_guide": {
         "time": "13:30:10"
@@ -350,6 +339,12 @@
           "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı"
         ]
       }
+    },
+    "2026-12-27": {
+      "fallback_guide": {
+        "time": "13:30:09"
+      },
+      "last_update": "2026-12-27 13:30:09"
     }
   }
 }
