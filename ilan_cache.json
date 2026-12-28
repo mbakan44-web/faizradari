@@ -213,10 +213,11 @@
       "daily_table"
     ],
     "2026-12-28": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-28 08:30",
+  "updated_at": "2026-12-28 16:21",
   "daily_posts": {
     "2026-12-21": {
       "spotlights": [
@@ -349,7 +350,18 @@
       "spotlights": [
         "İçişleri Bakanlığından İl Planlama Uzman Yardımcısı Giriş Sınav Duyurusu"
       ],
-      "last_update": "2026-12-28 11:30:40"
+      "last_update": "2026-12-28 19:21:05",
+      "daily_table": {
+        "time": "19:21:05",
+        "fingerprint": [
+          "Kültür ve Turizm Bakanlığı Sözleşmeli Personel Alım İlanı",
+          "Şırnak Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Pazar Belediye Başkanlığı Memur Alım İlanı",
+          "Kıyı Emniyeti Genel Müdürlüğü 96 Kişilik Daimi İşçi Statüsünde Personel Alım İlanı",
+          "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
+          "Düzce Üniversitesi Öğretim Elemanı Alım İlanı"
+        ]
+      }
     }
   }
 }
