@@ -43,7 +43,8 @@
     "İçişleri Bakanlığından Stajyer Kontrolör Giriş Sınav İlanı",
     "DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ 4/B SÖZLEŞMELİ PERSONEL ALIMI İLANI",
     "İçişleri Bakanlığından İl Planlama Uzman Yardımcısı Giriş Sınav Duyurusu",
-    "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı"
+    "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+    "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alacak"
   ],
   "daily_dispatched": {
     "2026-11-22": [
@@ -225,7 +226,7 @@
       "spotlight"
     ]
   },
-  "updated_at": "2026-12-30 08:30",
+  "updated_at": "2026-12-30 14:05",
   "daily_posts": {
     "2026-12-23": {
       "fallback_guide": {
@@ -355,9 +356,10 @@
     },
     "2026-12-30": {
       "spotlights": [
-        "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı"
+        "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+        "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alacak"
       ],
-      "last_update": "2026-12-30 11:30:38"
+      "last_update": "2026-12-30 17:05:10"
     }
   }
 }
