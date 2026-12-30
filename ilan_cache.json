@@ -223,10 +223,11 @@
       "daily_table"
     ],
     "2026-12-30": [
-      "spotlight"
+      "spotlight",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-30 14:05",
+  "updated_at": "2026-12-30 16:29",
   "daily_posts": {
     "2026-12-23": {
       "fallback_guide": {
@@ -359,7 +360,18 @@
         "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
         "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alacak"
       ],
-      "last_update": "2026-12-30 17:05:10"
+      "last_update": "2026-12-30 19:29:29",
+      "daily_table": {
+        "time": "19:29:29",
+        "fingerprint": [
+          "Recep Tayyip Erdoğan Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
+          "Yozgat İli Çandır Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
+          "Kültür ve Turizm Bakanlığı Sözleşmeli Personel Alım İlanı",
+          "Ankara Hacı Bayram Veli Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alacak",
+          "Kıyı Emniyeti Genel Müdürlüğü 96 Kişilik Daimi İşçi Statüsünde Personel Alım İlanı"
+        ]
+      }
     }
   }
 }
