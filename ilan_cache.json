@@ -227,10 +227,11 @@
       "daily_table"
     ],
     "2026-12-31": [
-      "fallback_guide"
+      "fallback_guide",
+      "daily_table"
     ]
   },
-  "updated_at": "2026-12-31 10:31",
+  "updated_at": "2026-12-31 16:29",
   "daily_posts": {
     "2026-12-24": {
       "fallback_guide": {
@@ -360,7 +361,18 @@
       "fallback_guide": {
         "time": "13:31:09"
       },
-      "last_update": "2026-12-31 13:31:09"
+      "last_update": "2026-12-31 19:29:56",
+      "daily_table": {
+        "time": "19:29:56",
+        "fingerprint": [
+          "Malatya Turgut Özal Üniversitesi Rektörlüğü Sözleşmeli Personel Alım İlanı",
+          "Yozgat İli Çandır Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
+          "Recep Tayyip Erdoğan Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
+          "Kültür ve Turizm Bakanlığı Sözleşmeli Personel Alım İlanı",
+          "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alacak",
+          "Kıyı Emniyeti Genel Müdürlüğü 96 Kişilik Daimi İşçi Statüsünde Personel Alım İlanı"
+        ]
+      }
     }
   }
 }
