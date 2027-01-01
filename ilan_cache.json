@@ -231,10 +231,11 @@
       "daily_table"
     ],
     "2027-01-01": [
-      "fallback_guide"
+      "fallback_guide",
+      "daily_table"
     ]
   },
-  "updated_at": "2027-01-01 10:30",
+  "updated_at": "2027-01-01 16:29",
   "daily_posts": {
     "2026-12-25": {
       "spotlights": [
@@ -361,7 +362,18 @@
       "fallback_guide": {
         "time": "13:30:19"
       },
-      "last_update": "2027-01-01 13:30:19"
+      "last_update": "2027-01-01 19:29:25",
+      "daily_table": {
+        "time": "19:29:25",
+        "fingerprint": [
+          "İzmir Demokrasi Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
+          "Yozgat İli Çandır Belediye Başkanlığından Sözleşmeli Personel Alım İlanı",
+          "Sağlık Bakanlığı 29.061 Sözleşmeli Personel Alacak",
+          "Kıyı Emniyeti Genel Müdürlüğü 96 Kişilik Daimi İşçi Statüsünde Personel Alım İlanı",
+          "Pazar Belediye Başkanlığı Zabıta Memuru Alım İlanı",
+          "Mucur Belediye Başkanlığı Memur Alım Duyurusu"
+        ]
+      }
     }
   }
 }
