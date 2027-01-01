@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 06:29",
+  "updated_at": "2027-01-01 08:29",
   "ihtiyac_kredisi": {
     "Odeabank": 4.99,
     "Ziraat Bankası": 3.69,
@@ -398,10 +398,6 @@
     ]
   },
   "daily_instagram_posts": {
-    "2026-12-24": [
-      "haber",
-      "analiz"
-    ],
     "2026-12-25": [
       "haber",
       "analiz"
@@ -429,14 +425,12 @@
     "2026-12-31": [
       "haber",
       "analiz"
+    ],
+    "2027-01-01": [
+      "haber"
     ]
   },
   "dispatched_news_history": [
-    {
-      "date": "2026-11-22",
-      "headline": "Altın ve gümüşte sert düşüş",
-      "category": "MERKEZ BANKASI & FAİZ"
-    },
     {
       "date": "2026-11-23",
       "headline": "Piyasanın enflasyon beklentisi artarken, hanehalkının geriledi",
@@ -631,6 +625,11 @@
       "date": "2026-12-31",
       "headline": "BDDK'dan bankacılık işlemlerinde parasal sınır artışı",
       "category": "BANKACILIK & KREDİ KARARI"
+    },
+    {
+      "date": "2027-01-01",
+      "headline": "Emekli zammı için tarih belli oldu",
+      "category": "ENFLASYON & TÜİK VERİSİ"
     }
   ]
 }
