@@ -233,28 +233,13 @@
     "2027-01-01": [
       "fallback_guide",
       "daily_table"
+    ],
+    "2027-01-02": [
+      "fallback_guide"
     ]
   },
-  "updated_at": "2027-01-01 16:29",
+  "updated_at": "2027-01-02 10:30",
   "daily_posts": {
-    "2026-12-25": {
-      "spotlights": [
-        "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı Çevre ve Şehircilik Uzman Yardımcısı Alım İlanı",
-        "İçişleri Bakanlığından Stajyer Kontrolör Giriş Sınav İlanı"
-      ],
-      "last_update": "2026-12-25 19:29:25",
-      "daily_table": {
-        "time": "19:29:25",
-        "fingerprint": [
-          "Samsun Üniversitesi Rektörlüğünden Sözleşmeli Personel Alım İlanı",
-          "Afyonkarahisar İli Emirdağ Belediye Başkanlığı Sözleşmeli Personel Alım İlanı",
-          "Kültür ve Turizm Bakanlığı Devlet Tiyatroları Genel Müdürlüğünden Sözleşmeli Personel Alım İlanı",
-          "Konya Büyükşehir Belediye Başkanlığı Memur Alım İlanı",
-          "Sağlık Bakanlığı 8.939 Sürekli İşçi Alacak",
-          "Düzce Üniversitesi Öğretim Elemanı Alım İlanı"
-        ]
-      }
-    },
     "2026-12-26": {
       "spotlights": [
         "DEVLET TİYATROLARI GENEL MÜDÜRLÜĞÜ 4/B SÖZLEŞMELİ PERSONEL ALIMI İLANI"
@@ -374,6 +359,12 @@
           "Mucur Belediye Başkanlığı Memur Alım Duyurusu"
         ]
       }
+    },
+    "2027-01-02": {
+      "fallback_guide": {
+        "time": "13:30:12"
+      },
+      "last_update": "2027-01-02 13:30:12"
     }
   }
 }
